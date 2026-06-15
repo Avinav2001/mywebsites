@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advocate Dr. Gopal Krishna | Patna High Court</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        /* 1. RESET & BASE STYLES */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #ffffff;
+            color: #1a1a1a;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            display: flex;
+            justify-content: center;
+        }
+
+        /* 2. LAYOUT CONTAINER */
+        .site-wrapper {
+            width: 100%;
+            max-width: 660px;
+            padding: 40px 20px;
+            display: flex;
+            flex-direction: column; 
+            align-items: center;
+        }
+
+        /* 3. PORTRAIT SECTION */
+        .sidebar {
+            width: 100%;
+            margin-bottom: 40px;
+        }
+
+        .portrait {
+            width: 100%;
+            height: auto;
+            display: block;
+            filter: grayscale(100%);
+            transition: filter 0.5s ease;
+        }
+
+        .portrait:hover {
+            filter: grayscale(0%);
+        }
+
+        /* 4. MAIN CONTENT */
+        .main-content {
+            width: 100%;
+        }
+
+        .name-heading {
+            font-size: 14px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2.5px;
+            margin-bottom: 25px;
+            color: #000;
+        }
+
+        .bio-intro {
+            font-size: 17px;
+            font-weight: 300;
+            margin-bottom: 40px;
+            color: #333;
+        }
+
+        /* 5. ACCORDION SYSTEM */
+        .accordion-section {
+            border-top: 1px solid #e0e0e0;
+            width: 100%;
+        }
+
+        .accordion-item {
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .accordion-trigger {
+            width: 100%;
+            background: none;
+            border: none;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 22px 0;
+            cursor: pointer;
+            text-align: left;
+            outline: none;
+        }
+
+        .accordion-trigger span {
+            font-size: 13px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .plus-minus {
+            font-size: 24px;
+            font-weight: 300;
+            color: #5d46e2;
+            font-family: monospace;
+        }
+
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* 6. CONTENT INSIDE ACCORDION */
+        .content-inner {
+            padding: 0 0 40px 0;
+        }
+
+        .entry-block {
+            margin-bottom: 30px;
+            font-size: 16px;
+            font-weight: 300;
+            color: #444;
+        }
+
+        .entry-block:last-child {
+            margin-bottom: 0;
+        }
+
+        .entry-title {
+            font-weight: 500;
+            color: #111;
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .entry-meta {
+            font-size: 15px;
+            color: #666;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        /* 7. FORM STYLING */
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .contact-form input, .contact-form textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #e0e0e0;
+            font-family: 'Inter', sans-serif;
+            font-size: 14px;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        .contact-form input:focus, .contact-form textarea:focus {
+            border-color: #5d46e2;
+        }
+
+        .submit-btn {
+            background-color: #000;
+            color: #fff;
+            padding: 15px;
+            border: none;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            margin-top: 10px;
+        }
+
+        .submit-btn:hover {
+            background-color: #5d46e2;
+        }
+
+        /* 8. FOOTER */
+        .footer {
+            margin-top: 60px;
+            padding-bottom: 40px;
+            font-size: 11px;
+            color: #999;
+            text-align: center;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .link-bar {
+            font-size: 14px;
+            color: #888;
+        }
+
+        a {
+            color: #0066cc;
+            text-decoration: none;
+            border-bottom: 1px solid transparent;
+        }
+
+        a:hover {
+            border-bottom: 1px solid #0066cc;
+        }
+
+        /* 9. RESPONSIVENESS */
+        @media (max-width: 660px) {
+            .site-wrapper { padding: 20px 15px; }
+            .bio-intro { font-size: 16px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="site-wrapper">
+        
+        <aside class="sidebar">
+            <img src="C:\Users\Avinav\Downloads\Advocate_GK.png" alt="Advocate Dr. Gopal Krishna" class="portrait">
+        </aside>
+
+        <main class="main-content">
+            <h1 class="name-heading">Dr. Gopal Krishna</h1>
+            
+            <p class="bio-intro">
+                I am an Advocate practicing at the <strong>Patna High Court</strong>. 
+                I specialize in Constitutional Law, Criminal Defense, and Civil Litigation across the state of Bihar.
+            </p>
+
+            <div class="accordion-section">
+                
+                <div class="accordion-item">
+                    <button class="accordion-trigger" onclick="toggleBtn(this)">
+                        <span>LEGAL PRACTICE</span>
+                        <span class="plus-minus">+</span>
+                    </button>
+                    <div class="accordion-content">
+                        <div class="content-inner">
+                            <div class="entry-block">
+                                <p>Specializing in Writ Jurisdiction (Article 226/227), Service matters, and Criminal Appeals. Regularly appearing before the Hon'ble High Court of Judicature at Patna.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <button class="accordion-trigger" onclick="toggleBtn(this)">
+                        <span>PUBLICATIONS</span>
+                        <span class="plus-minus">+</span>
+                    </button>
+                    <div class="accordion-content">
+                        <div class="content-inner">
+                            <div class="entry-block">
+                                <span class="entry-title">Constitutional Validity of Prohibition Laws in Bihar</span>
+                                <span class="entry-meta">Published in the [Journal Name], Vol. 45, 2024.</span>
+                                <div class="link-bar">
+                                    [<a href="#">Read Paper</a>] [<a href="#">Download PDF</a>]
+                                </div>
+                            </div>
+                            <div class="entry-block">
+                                <span class="entry-title">A Practical Guide to Criminal Trials in Subordinate Courts</span>
+                                <span class="entry-meta">Self-published legal commentary, 2023.</span>
+                                <div class="link-bar">
+                                    [<a href="#">Abstract</a>]
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <button class="accordion-trigger" onclick="toggleBtn(this)">
+                        <span>MEDIA</span>
+                        <span class="plus-minus">+</span>
+                    </button>
+                    <div class="accordion-content">
+                        <div class="content-inner">
+                            <div class="entry-block">
+                                <span class="entry-title">Gopal Krishna, Toxics Watch Alliance, Delhi</span>
+                                <span class="entry-meta">Centre for Science and Environment, CSE at New Delhi, Feb 2012.</span>
+                                <div class="link-bar">
+                                    [<a href="https://youtu.be/fEsmh9F2iHY?si=ARND_N4FHP2xxr-R">Watch Video</a>] 
+                                </div>
+                            </div>
+                            <div class="entry-block">
+                                <span class="entry-title">Activist Gopal Krishna exposes India's doublespeak in environment protection</span>
+                                <span class="entry-meta">Featured in The LiveLaw, August 2016.</span>
+                                <div class="link-bar">
+                                    [<a href="https://www.livelaw.in/activist-gopal-krishna-exposes-indias-double-standards-environment-protection">News Article</a>]
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <button class="accordion-trigger" onclick="toggleBtn(this)">
+                        <span>CONTACT US</span>
+                        <span class="plus-minus">+</span>
+                    </button>
+                    <div class="accordion-content">
+                        <div class="content-inner">
+                            <form class="contact-form" id="legalForm">
+                                <input type="text" id="userName" placeholder="NAME" required>
+                                <input type="tel" id="userMobile" placeholder="MOBILE NO." required>
+                                <input type="email" id="userEmail" placeholder="EMAIL ID" required>
+                                <textarea id="userMatter" rows="4" placeholder="DESCRIBE YOUR MATTER" required></textarea>
+                                <button type="button" class="submit-btn" onclick="sendMail()">Send Details</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <button class="accordion-trigger" onclick="toggleBtn(this)">
+                        <span>DIGITAL ARCHIVES & INITIATIVES</span>
+                        <span class="plus-minus">+</span>
+                    </button>
+                    <div class="accordion-content">
+                        <div class="content-inner">
+                            <div class="entry-block">
+                                <span class="entry-title">Toxics Watch Alliance</span>
+                                <span class="entry-meta">Journal of Earth, Science, Economy & Justice tracking corporate accountability.</span>
+                                <div class="link-bar">
+                                    [<a href="toxicswatch-redesign.html">View Archive Journal</a>]
+                                </div>
+                            </div>
+                            <div class="entry-block">
+                                <span class="entry-title">Asbestos Free India</span>
+                                <span class="entry-meta">Campaign platform of the Ban Asbestos Network of India (BANI).</span>
+                                <div class="link-bar">
+                                    [<a href="Aesbestosfreeindia.html">View Campaign Network</a>]
+                                </div>
+                            </div>
+                            <div class="entry-block">
+                                <span class="entry-title">Bihar Watch</span>
+                                <span class="entry-meta">Investigative archive specializing in regional jurisprudence, law, and justice.</span>
+                                <div class="link-bar">
+                                    [<a href="Biharwatch.html">View Investigative Index</a>]
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <footer class="footer">
+                &copy; <span id="currentYear"></span> Advocate Dr. Gopal Krishna. All rights reserved.
+            </footer>
+        </main>
+    </div>
+
+    <script>
+        // 1. Accordion Toggle Logic
+        function toggleBtn(button) {
+            const content = button.nextElementSibling;
+            const icon = button.querySelector(".plus-minus");
+            
+            if (content.style.maxHeight) {
+                content.style.maxHeight = null;
+                icon.textContent = "+";
+            } else {
+                content.style.maxHeight = content.scrollHeight + "px";
+                icon.textContent = "−";
+            }
+        }
+
+        // 2. Email Sending Logic
+        function sendMail() {
+            const name = document.getElementById('userName').value;
+            const mobile = document.getElementById('userMobile').value;
+            const email = document.getElementById('userEmail').value;
+            const matter = document.getElementById('userMatter').value;
+
+            if(!name || !mobile || !email || !matter) {
+                alert("Please fill all fields.");
+                return;
+            }
+
+            const subject = encodeURIComponent(`Legal Inquiry: ${name}`);
+            const body = encodeURIComponent(
+                `Name: ${name}\n` +
+                `Mobile: ${mobile}\n` +
+                `Email: ${email}\n\n` +
+                `Matter Details:\n${matter}`
+            );
+
+            window.location.href = `mailto:forcompletejustice66@gmail.com?subject=${subject}&body=${body}`;
+        }
+
+        // 3. Auto-update Year
+        document.getElementById('currentYear').textContent = new Date().getFullYear();
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BiharWatch | Journal of Justice, Jurisprudence and Law</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #fcfcfc; }
+        h1, h2, h3, .serif { font-family: 'Playfair Display', serif; }
+        .sidebar-sticky { position: sticky; top: 2rem; height: calc(100vh - 4rem); }
+        .report-card:hover h3 { color: #b91c1c; } /* TRC-style Red Accent */
+        .year-link.active { color: #b91c1c; border-left: 2px solid #b91c1c; padding-left: 12px; }
+    </style>
+</head>
+<body class="text-slate-900 leading-relaxed">
+
+    <header class="border-b border-slate-200 bg-white">
+        <div class="max-w-7xl mx-auto px-6 py-8 flex flex-col md:flex-row justify-between items-center">
+            <div class="text-center md:text-left">
+                <h1 class="text-4xl font-bold tracking-tighter text-slate-900">BIHAR WATCH</h1>
+                <p class="text-sm uppercase tracking-widest text-slate-500 mt-1">Journal of Justice, Jurisprudence and Law</p>
+            </div>
+            <nav class="mt-6 md:mt-0 flex gap-8 text-sm font-semibold uppercase tracking-wider text-slate-600">
+                <a href="#" class="hover:text-red-700 transition">About</a>
+                <a href="#" class="hover:text-red-700 transition">Contact</a>
+                <a href="#" class="bg-red-700 text-white px-4 py-2 rounded">Support our Work</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-6 py-12">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+            
+            <aside class="lg:col-span-3">
+                <div class="sidebar-sticky overflow-y-auto pr-4">
+                    <h2 class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-6">Archive Index</h2>
+                    <ul class="space-y-4" id="year-index">
+                        </ul>
+                    
+                    <div class="mt-12 pt-8 border-t border-slate-200">
+                        <h2 class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-4">Partners</h2>
+                        <ul class="text-xs text-slate-500 space-y-2">
+                            <li>Jurists Association (JA)</li>
+                            <li>East India Research Council (EIRC)</li>
+                            <li>CEHA & MediaVigil</li>
+                        </ul>
+                    </div>
+                </div>
+            </aside>
+
+            <section class="lg:col-span-9">
+                <div id="reports-container" class="space-y-16">
+                    </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="bg-slate-950 text-slate-400 py-16 mt-20">
+        <div class="max-w-7xl mx-auto px-6 text-center">
+            <h2 class="serif text-2xl text-white mb-4">BiharWatch</h2>
+            <p class="max-w-xl mx-auto text-sm leading-relaxed">
+                An independent platform for documenting judicial decisions and accountability in Bihar. 
+                Supported by the Jurists Association and environmental advocates.
+            </p>
+            <div class="mt-10 pt-8 border-t border-slate-800 text-xs uppercase tracking-widest">
+                &copy; 2012—2026 BiharWatch. All Rights Reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Analysis Result: Comprehensive list of reports found on biharwatch.in
+        const reportsData = {
+            "2026": [
+                { date: "April 22", title: "Justice Purnedu Singh affirms conviction in Sessions Trial, Jamui", tags: "Judiciary", snippet: "In Luta Yadav vs. The State of Bihar, the Patna High Court delivered a 14-page judgment regarding criminal trial standards." },
+                { date: "April 21", title: "Justice Partha Sarthy sets aside order by General Administration Dept", tags: "Governance", snippet: "Ruling on the violation of Rule 17, CCA Rules in Anand Swarup vs. State of Bihar." },
+                { date: "April 20", title: "Supreme Court re-affirms interim relief in Muzaffarpur case", tags: "Legal", snippet: "Division Bench of Justices J.B. Pardiwala and Vijay Bishnoi on Jitendra Kumar Rai vs. State of Bihar." }
+            ],
+            "2025": [
+                { date: "April 11", title: "Supreme Court declares 'Ten Bills' as deemed to have been assented by Governor", tags: "Constitutional", snippet: "A landmark ruling setting deadlines for the President and Governor regarding state-passed legislation." },
+                { date: "Jan 07", title: "Inhuman Conditions in Prisons: Case pending since June 2018", tags: "Human Rights", snippet: "Analysis of the Letter of the Secretary General regarding prisoner rights in Bihar." },
+                { date: "Sept 05", title: "Departmental proceedings beyond 4 years ruled impermissible by Justice Nani Tagia", tags: "Pension Rules", snippet: "Interpretation of Bihar Pension Rules, 1950 in Urmila Kumari vs. State of Bihar." }
+            ],
+            "2024": [
+                { date: "Dec 08", title: "CAG Report Reveals Crisis-ridden Bihar Healthcare System", tags: "Healthcare", snippet: "Audit highlights decay in blood banks, equipment shortages, and lack of license compliance." },
+                { date: "Mar 31", title: "Justice Arun Kumar Jha sets aside Buxar SC/ST Act order", tags: "Judiciary", snippet: "Bail granted in Din Bandhu Singh v. State of Bihar after 18 months in custody." }
+            ],
+            "2023": [
+                { date: "Oct 24", title: "Villagers protest against Health Centre mismanagement in Kaymanagar", tags: "Public Health", snippet: "Formal complaints lodged with the Chief Minister regarding medical center apathy in Bhojpur." }
+            ],
+            "2020": [
+                { date: "Jan 18", title: "Supreme Court upholds Rule 6(1) of Bihar Pharmacists Cadre Rules", tags: "Governance", snippet: "Justice Ashutosh Kumar’s judgment on the validity of educational criteria for pharmacists." }
+            ],
+            "2014": [
+                { date: "Dec 15", title: "The Intralinking of Rivers: A State Perspective for Bihar", tags: "Environment", snippet: "Expert committee findings on the Kosi-Mechi and Ganga-South Bihar projects." }
+            ],
+            "2013": [
+                { date: "Jan 16", title: "Villagers protest hazardous Asbestos plant in Vaishali", tags: "Toxics", snippet: "Demonstrations before CM Nitish Kumar to stop the Mahuwa asbestos factory to protect livelihoods." },
+                { date: "Mar 18", title: "PCI Committee Report: Free Journalism and Media Freedom in Bihar", tags: "Press Freedom", snippet: "Detailed investigation into government control over news management and advertisement leverage." }
+            ]
+        };
+
+        const reportsContainer = document.getElementById('reports-container');
+        const yearIndex = document.getElementById('year-index');
+
+        // Render Year Index and Reports
+        Object.keys(reportsData).sort((a, b) => b - a).forEach(year => {
+            // Add to Sidebar
+            const li = document.createElement('li');
+            li.innerHTML = `<a href="#year-${year}" class="year-link text-slate-500 hover:text-red-700 transition font-medium text-sm block">${year}</a>`;
+            yearIndex.appendChild(li);
+
+            // Add Section and Reports
+            const section = document.createElement('section');
+            section.id = `year-${year}`;
+            section.innerHTML = `
+                <div class="flex items-center gap-4 mb-8">
+                    <h2 class="text-3xl font-bold text-slate-900 serif">${year}</h2>
+                    <div class="h-[1px] bg-slate-200 flex-grow"></div>
+                </div>
+            `;
+
+            reportsData[year].forEach(report => {
+                const article = document.createElement('article');
+                article.className = "report-card border-b border-slate-100 pb-12 mb-12 last:border-0";
+                article.innerHTML = `
+                    <div class="flex items-center gap-3 mb-4 text-xs font-bold uppercase tracking-widest text-red-700">
+                        <span>${report.date}, ${year}</span>
+                        <span class="text-slate-300">/</span>
+                        <span class="bg-slate-100 text-slate-600 px-2 py-0.5 rounded">${report.tags}</span>
+                    </div>
+                    <h3 class="text-2xl md:text-3xl font-bold serif mb-4 leading-snug cursor-pointer transition">
+                        ${report.title}
+                    </h3>
+                    <p class="text-slate-600 max-w-2xl mb-6">${report.snippet}</p>
+                    <a href="#" class="text-sm font-bold border-b-2 border-red-700 pb-1 hover:text-red-700 transition">Read Full Report &rarr;</a>
+                `;
+                section.appendChild(article);
+            });
+            reportsContainer.appendChild(section);
+        });
+    </script>
+</body>
+</html>

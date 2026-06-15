@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ban Asbestos Network of India (BANI) — Make India Asbestos Free</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,400&family=Source+Serif+4:opsz,wght@8..60,300;8..60,400;8..60,600&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1a1209;--paper:#f5f0e8;--cream:#ece6d3;--red:#b5291e;--red-dk:#8a1e15;--amber:#c47c0a;--amber-lt:#f2c94c;--slate:#2c3e50;--muted:#7a6e5f;--border:#cfc8b4;--white:#fff;--nav-h:52px}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:'Source Serif 4',Georgia,serif;background:var(--paper);color:var(--ink);font-size:16px;line-height:1.75;overflow-x:hidden}
+a{color:inherit}
+
+/* ─── MASTHEAD ─── */
+.masthead{background:var(--ink);color:var(--paper);padding:28px 20px 22px;border-bottom:4px solid var(--red)}
+.mi{max-width:1080px;margin:0 auto;display:grid;grid-template-columns:1fr auto;gap:20px;align-items:end}
+.kicker{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--amber-lt);margin-bottom:6px}
+.site-title{font-family:'Playfair Display',serif;font-size:clamp(1.9rem,4.5vw,3.4rem);font-weight:900;line-height:1.06;color:#fff}
+.site-title span{color:var(--amber-lt)}
+.tagline{font-size:13px;color:#9e9080;margin-top:9px;font-style:italic;line-height:1.55;max-width:480px}
+.masthead-meta{text-align:right;font-family:'DM Mono',monospace;font-size:10px;color:#7a7060;line-height:2}
+.masthead-meta strong{color:var(--amber-lt);display:block;font-size:11.5px}
+@media(max-width:580px){.mi{grid-template-columns:1fr}.masthead-meta{text-align:left}}
+
+/* ─── TICKER ─── */
+.ticker{background:var(--red);color:#fff;padding:10px 20px;font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.04em;display:flex;align-items:flex-start;gap:12px}
+.ticker::before{content:'⚠';font-size:14px;flex-shrink:0;margin-top:1px}
+
+/* ─── STATS ─── */
+.stats{background:var(--ink);display:grid;grid-template-columns:repeat(4,1fr)}
+@media(max-width:480px){.stats{grid-template-columns:repeat(2,1fr)}}
+.stat{padding:16px 8px;text-align:center;border-right:1px solid rgba(255,255,255,.1)}
+.stat:last-child{border-right:none}
+.stat-n{font-family:'Playfair Display',serif;font-size:clamp(1.4rem,2.8vw,2rem);font-weight:900;color:var(--amber-lt);display:block;line-height:1}
+.stat-l{font-family:'DM Mono',monospace;font-size:8.5px;color:#888;text-transform:uppercase;letter-spacing:.1em;margin-top:4px;display:block}
+
+/* ─── NAV ─── */
+nav{background:var(--cream);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:200;box-shadow:0 2px 8px rgba(0,0,0,.07)}
+.nav-inner{max-width:1080px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:0 20px;position:relative}
+.nav-links{display:flex;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.nav-links::-webkit-scrollbar{display:none}
+nav a{display:inline-block;padding:14px 13px;font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:var(--ink);text-decoration:none;border-bottom:3px solid transparent;white-space:nowrap;transition:color .2s,border-color .2s}
+nav a:hover,nav a.active{color:var(--red);border-bottom-color:var(--red)}
+.hbg{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:14px 0;background:none;border:none}
+.hbg span{width:22px;height:2px;background:var(--ink);display:block;transition:.3s}
+@media(max-width:620px){
+  .nav-links{display:none;flex-direction:column;width:100%;position:absolute;top:100%;left:0;right:0;background:var(--cream);border-bottom:1px solid var(--border);z-index:300}
+  .nav-links.open{display:flex}
+  nav a{padding:13px 20px;border-bottom:1px solid var(--border);border-bottom-width:1px;border-left:3px solid transparent}
+  nav a:hover,nav a.active{border-bottom-color:var(--border);border-left-color:var(--red)}
+  .hbg{display:flex}
+}
+
+/* ─── LAYOUT ─── */
+.layout{max-width:1080px;margin:0 auto;display:grid;grid-template-columns:1fr 288px;gap:44px;padding:36px 20px}
+@media(max-width:760px){.layout{grid-template-columns:1fr;gap:28px;padding:20px 16px}}
+
+/* ─── SECTION HEADS ─── */
+.sec-hd{display:flex;align-items:baseline;gap:12px;margin-bottom:22px;padding-bottom:9px;border-bottom:2px solid var(--ink)}
+.sec-hd h2{font-family:'Playfair Display',serif;font-size:1.45rem;font-weight:700}
+.sec-hd .cnt{font-family:'DM Mono',monospace;font-size:9.5px;color:var(--muted);letter-spacing:.1em}
+
+/* ─── SEARCH ─── */
+.search{display:flex;margin-bottom:22px}
+.search input{flex:1;padding:9px 12px;font-family:'Source Serif 4',serif;font-size:14px;border:1px solid var(--border);border-right:none;background:#fff;color:var(--ink);outline:none;min-width:0}
+.search input:focus{border-color:var(--ink)}
+.search button{padding:9px 14px;background:var(--ink);color:var(--paper);border:none;cursor:pointer;font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.1em;white-space:nowrap;transition:background .2s}
+.search button:hover{background:var(--red)}
+
+/* ─── FEATURED ─── */
+.featured{background:var(--ink);color:var(--paper);padding:26px 26px;margin-bottom:32px;position:relative}
+.featured::before{content:'LATEST REPORT';position:absolute;top:14px;right:16px;font-family:'DM Mono',monospace;font-size:8px;letter-spacing:.22em;color:var(--amber-lt);border:1px solid var(--amber-lt);padding:3px 7px}
+.f-meta{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:10px;align-items:center}
+.f-date{font-family:'DM Mono',monospace;font-size:10px;color:#888}
+.f-title{font-family:'Playfair Display',serif;font-size:clamp(1.05rem,2.4vw,1.3rem);font-weight:700;line-height:1.38;color:#fff;text-decoration:none;display:block;margin-bottom:10px}
+.f-title:hover{color:var(--amber-lt)}
+.f-body{font-size:13.5px;color:#b0a898;line-height:1.68}
+.rm{display:inline-block;margin-top:11px;font-family:'DM Mono',monospace;font-size:9.5px;color:var(--amber-lt);text-decoration:none;letter-spacing:.1em;text-transform:uppercase;border-bottom:1px solid transparent}
+.rm:hover{border-bottom-color:var(--amber-lt)}
+
+/* ─── YEAR BLOCK ─── */
+.year-block{margin-bottom:28px}
+@keyframes fadeUp{to{opacity:1;transform:none}}
+.year-block{opacity:0;transform:translateY(14px);animation:fadeUp .4s ease forwards}
+.year-block:nth-child(1){animation-delay:.05s}.year-block:nth-child(2){animation-delay:.1s}.year-block:nth-child(3){animation-delay:.15s}.year-block:nth-child(4){animation-delay:.2s}.year-block:nth-child(5){animation-delay:.25s}.year-block:nth-child(6){animation-delay:.3s}.year-block:nth-child(7){animation-delay:.35s}.year-block:nth-child(n+8){animation-delay:.4s}
+
+.yr-btn{width:100%;background:none;border:none;cursor:pointer;padding:0;text-align:left}
+.yr-hd{display:flex;align-items:center;gap:14px;padding:12px 0;border-bottom:1px solid var(--border)}
+.yr-hd:hover .yr-num{color:var(--red)}
+.yr-num{font-family:'Playfair Display',serif;font-size:1.9rem;font-weight:900;color:var(--ink);line-height:1;transition:color .2s;flex-shrink:0}
+.yr-info{flex:1;min-width:0}
+.yr-cnt{font-family:'DM Mono',monospace;font-size:9.5px;color:var(--muted);letter-spacing:.12em;text-transform:uppercase;display:block}
+.yr-sub{font-family:'DM Mono',monospace;font-size:8.5px;color:#bbb;letter-spacing:.07em;display:block;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.yr-arr{font-size:15px;color:var(--muted);transition:transform .25s;flex-shrink:0}
+.year-block.closed .yr-arr{transform:rotate(-90deg)}
+.posts-wrap{overflow:hidden;max-height:9999px;transition:max-height .4s ease}
+.year-block.closed .posts-wrap{max-height:0}
+
+/* ─── POST INDEX TABLE ─── */
+.post-index{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:2px}
+.post-index thead tr{background:var(--cream);border-bottom:2px solid var(--border)}
+.post-index th{font-family:'DM Mono',monospace;font-size:9px;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);padding:8px 11px;text-align:left;white-space:nowrap}
+.post-index tbody tr{border-bottom:1px solid #ede7d4;transition:background .15s}
+.post-index tbody tr:hover{background:#fffdf7}
+.post-index td{padding:10px 11px;vertical-align:top}
+.td-date{font-family:'DM Mono',monospace;font-size:10px;color:var(--muted);white-space:nowrap;width:100px}
+.td-tag{width:130px}
+.td-title a{color:var(--ink);text-decoration:none;line-height:1.45;display:block;font-weight:600}
+.td-title a:hover{color:var(--red)}
+.excerpt{font-size:12.5px;color:#7a6e5f;font-weight:400;margin-top:4px;line-height:1.55}
+@media(max-width:580px){
+  .post-index thead,.td-tag,.td-date{display:none}
+  .post-index tbody tr{display:block;padding:12px 0;border-bottom:1px solid var(--border)}
+  .post-index td{display:block;padding:2px 0}
+}
+
+/* ─── TAGS ─── */
+.tag{display:inline-block;font-family:'DM Mono',monospace;font-size:8.5px;padding:2px 6px;border:1px solid var(--border);background:var(--cream);color:var(--slate);text-transform:uppercase;letter-spacing:.06em;border-radius:2px;white-space:nowrap}
+.tag.r{background:#f9e8e6;border-color:#f0b5af;color:var(--red-dk)}
+.tag.a{background:#fdf5e0;border-color:#f0d87a;color:#7a5c00}
+.tag.g{background:#e8f4f0;border-color:#a5d4c8;color:#1a5c4a}
+
+/* ─── CALLOUT ─── */
+.callout{background:var(--cream);border-left:4px solid var(--amber);padding:12px 15px;margin:10px 0 12px;font-size:13px;color:#4a4030;font-style:italic;line-height:1.65}
+.callout strong{color:var(--ink);font-style:normal}
+
+/* ─── SIDEBAR ─── */
+.sidebar{min-width:0}
+.sidebar-sticky{position:sticky;top:calc(var(--nav-h) + 14px);display:flex;flex-direction:column;gap:20px}
+@media(max-width:760px){.sidebar-sticky{position:static}}
+.card{background:#fff;border:1px solid var(--border);padding:18px}
+.card h3{font-family:'Playfair Display',serif;font-size:.95rem;font-weight:700;margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid var(--border)}
+.about-txt{font-size:13px;color:#5a5040;line-height:1.7}
+.about-txt strong{color:var(--red)}
+.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:13px}
+.sbox{background:var(--cream);padding:10px 7px;text-align:center;border:1px solid var(--border)}
+.sbox-n{font-family:'Playfair Display',serif;font-size:1.45rem;font-weight:900;color:var(--red);display:block;line-height:1}
+.sbox-l{font-family:'DM Mono',monospace;font-size:8px;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;margin-top:3px;display:block}
+.links-list{list-style:none}
+.links-list li{padding:5px 0;border-bottom:1px solid var(--cream);font-size:12px}
+.links-list li:last-child{border-bottom:none}
+.links-list a{color:var(--slate);text-decoration:none;line-height:1.4}
+.links-list a:hover{color:var(--red)}
+.links-list a::before{content:'→ ';font-family:'DM Mono',monospace;color:var(--amber);font-size:9.5px}
+.yr-nav{display:flex;flex-wrap:wrap;gap:5px}
+.yr-nav a{font-family:'DM Mono',monospace;font-size:9.5px;padding:4px 8px;background:var(--cream);border:1px solid var(--border);color:var(--ink);text-decoration:none;transition:background .2s,color .2s}
+.yr-nav a:hover{background:var(--ink);color:var(--paper)}
+
+/* ─── FOOTER ─── */
+footer{background:var(--ink);color:#6a6050;padding:28px 20px;font-family:'DM Mono',monospace;font-size:10px;text-align:center;border-top:3px solid var(--red);line-height:2.2}
+footer strong{color:var(--amber-lt)}
+footer a{color:#888;text-decoration:none}
+footer a:hover{color:var(--amber-lt)}
+</style>
+</head>
+<body>
+
+<!-- MASTHEAD -->
+<header class="masthead">
+  <div class="mi">
+    <div>
+      <div class="kicker">Journal of BANI &amp; IAVA · Est. 2000</div>
+      <h1 class="site-title">Ban Asbestos<br><span>Network of India</span></h1>
+      <p class="tagline">Campaign journal of the Ban Asbestos Network of India (BANI) and India Asbestos Victims Association (IAVA) — working since 2000 with trade unions, doctors, researchers and human rights groups for a complete ban on asbestos in India.</p>
+    </div>
+    <div class="masthead-meta">
+      <strong>Editor</strong>
+      Dr. G. Krishna, Advocate<br>
+      <a href="https://www.asbestosfreeindia.org" target="_blank">asbestosfreeindia.org</a>
+    </div>
+  </div>
+</header>
+
+<!-- TICKER -->
+<div class="ticker">India accounts for 56.7% of global asbestos imports (2023, World Bank data). An estimated 30 deaths occur in India daily from asbestos exposure. 72+ countries have banned asbestos — India has not.</div>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stat"><span class="stat-n">72+</span><span class="stat-l">Countries with a Ban</span></div>
+  <div class="stat"><span class="stat-n">56.7%</span><span class="stat-l">India's Import Share (2023)</span></div>
+  <div class="stat"><span class="stat-n">~30</span><span class="stat-l">Daily Deaths in India</span></div>
+  <div class="stat"><span class="stat-n">107K</span><span class="stat-l">Annual Deaths (WHO)</span></div>
+</div>
+
+<!-- NAV -->
+<nav id="top-nav">
+  <div class="nav-inner">
+    <div class="nav-links" id="navLinks">
+      <a href="#latest">Latest</a>
+      <a href="#archive">Archive</a>
+      <a href="#about">About BANI</a>
+      <a href="#resources">Documents</a>
+      <a href="#media">Media</a>
+      <a href="#links">Networks</a>
+    </div>
+    <button class="hbg" id="hbg" onclick="toggleNav()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- LAYOUT -->
+<div class="layout">
+<main>
+
+  <!-- FEATURED LATEST -->
+  <div id="latest">
+    <div class="sec-hd"><h2>Latest Report</h2><span class="cnt">February 2026</span></div>
+    <div class="featured">
+      <div class="f-meta">
+        <span class="f-date">3 February 2026</span>
+        <span class="tag r">Eternit / Italy</span>
+        <span class="tag a">International</span>
+      </div>
+      <a href="https://www.asbestosfreeindia.org/2026/02/epstein-files-show-stephan-schmidheiny.html" class="f-title" target="_blank">Epstein Files Reveal Schmidheiny — Owner of Eternit Asbestos Plants — Sought Help of Ex-Israeli PM &amp; Ex-Mossad Agent to Reverse His 18-Year Jail Sentence</a>
+      <p class="f-body">Documents from Jeffrey Epstein's files, revealed in a RAI 3 investigative documentary, show that asbestos billionaire Stephan Schmidheiny's right-hand man Heinz Pauli contacted former Israeli PM Ehud Barak and ex-Mossad officer Avner Azulay in September 2013 — just before the Court of Cassation appeal deadline — to reverse Schmidheiny's conviction for the Eternit environmental disaster. The morning after the Court of Cassation overturned the conviction in November 2014, Pauli emailed Azulay: "I would like to express my deep gratitude for the help you have offered." Between 2018–2023, Schmidheiny was convicted in three further manslaughter trials; those convictions remain before Italy's Court of Cassation. Reported by Dr. Barry Castleman; translated by Vicky Franzinetti.</p>
+      <a href="https://www.asbestosfreeindia.org/2026/02/epstein-files-show-stephan-schmidheiny.html" class="rm" target="_blank">Read Full Report →</a>
+    </div>
+  </div>
+
+  <!-- ARCHIVE -->
+  <div id="archive">
+    <div class="sec-hd"><h2>Year-Indexed Archive</h2><span class="cnt">2007 – 2026 · All Reports</span></div>
+
+    <div class="search">
+      <input type="text" id="srch" placeholder="Search reports by keyword, topic, location…" oninput="doSearch(this.value)">
+      <button type="button" onclick="doSearch(document.getElementById('srch').value)">Search</button>
+    </div>
+
+    <div id="arch-list">
+
+    <!-- ▓ 2026 ▓ -->
+    <div class="year-block" id="y2026">
+      <button class="yr-btn" onclick="toggleYr('y2026')">
+        <div class="yr-hd">
+          <span class="yr-num">2026</span>
+          <div class="yr-info"><span class="yr-cnt">2 Reports</span><span class="yr-sub">February</span></div>
+          <span class="yr-arr">▾</span>
+        </div>
+      </button>
+      <div class="posts-wrap"><table class="post-index">
+        <thead><tr><th>Date</th><th>Tags</th><th>Report &amp; Summary</th></tr></thead>
+        <tbody>
+          <tr data-kw="epstein schmidheiny eternit mossad barak italy manslaughter 2026">
+            <td class="td-date">3 Feb 2026</td>
+            <td class="td-tag"><span class="tag r">Eternit/Italy</span></td>
+            <td class="td-title"><a href="https://www.asbestosfreeindia.org/2026/02/epstein-files-show-stephan-schmidheiny.html" target="_blank">Epstein Files Show Schmidheiny Sought Help of Ex-Israeli PM &amp; Ex-Mossad to Reverse Jail Sentence — Barry Castleman</a><div class="excerpt">RAI 3's documentary (Jan 4, 2026) reveals email evidence from September–November 2013: Heinz Pauli (Schmidheiny's aide) contacted ex-Mossad's Avner Azulay who alerted ex-PM Ehud Barak to "derail the train" of Italian justice. Includes full English translation by Vicky Franzinetti. Also covers Schmidheiny's four-level "Bellodi Handbook" PR defence system, spy network that infiltrated victims' associations for 21 years, and the "Devil's Offer" to the Municipality of Casale Monferrato. Schmidheiny is facing a final Court of Cassation ruling — if it doesn't come by June 2026, the statute of limitations may void the convictions.</div></td>
+          </tr>
+          <tr data-kw="eternit bis 2026 cassation statute limitations schmidheiny">
+            <td class="td-date">Feb 2026</td>
+            <td class="td-tag"><span class="tag r">Eternit Bis</span></td>
+            <td class="td-title"><a href="https://www.asbestosfreeindia.org/2026/02/" target="_blank">Second Report — February 2026: Race Against Italy's Statute of Limitations on Manslaughter</a><div class="excerpt">The Eternit Bis manslaughter convictions (Turin, Novara, Cavagnolo, Naples) are before Italy's Court of Cassation. If the court does not rule by June 2026, the statutes of limitations on manslaughter under Italian law may void the convictions — exactly as happened in 2014 with the Eternit I environmental disaster conviction.</div></td>
+          </tr>
+        </tbody>
+      </table></div>
+    </div>
+
+    <!-- ▓ 2025 ▓ -->
+    <div class="year-block" id="y2025">
+      <button class="yr-btn" onclick="toggleYr('y2025')">
+        <div class="yr-hd">
+          <span class="yr-num">2025</span>
+          <div class="yr-info"><span class="yr-cnt">13 Reports</span><span class="yr-sub">Jan · Feb (4) · Apr · May · Jun (2) · Jul · Oct · Nov · Dec</span></div>
+          <span class="yr-arr">▾</span>
+        </div>
+      </button>
+      <div class="posts-wrap"><table class="post-index">
+        <thead><tr><th>Date</th><th>Tags</th><th>Report &amp; Summary</th></tr></thead>
+        <tbody>
+          <tr data-kw="rai documentary eternit schmidheiny 2025 december devil offer">
+            <td class="td-date">Dec 2025</td>
+            <td class="td-tag"><span class="tag r">Eternit/Italy</span></td>
+            <td class="td-title"><a href="https://www.asbestosfreeindia.org/2025/12/" target="_blank">RAI 3 Documentary "The Devil's Offer" Aired (4 Jan 2026) — Background Report</a><div class="excerpt">Background coverage of the RAI 3 Report documentary (aired January 4, 2026) on Schmidheiny's influence networks, the "Bellodi Handbook" spy operation, and the Epstein files revelations. This December 2025 post establishes the context that the February 2026 report would later detail.</div></td>
+          </tr>
+          <tr data-kw="education ministry KVS JNV asbestos schools ban 2025">
+            <td class="td-date">Nov 2025</td>
+            <td class="td-tag"><span class="tag g">India Policy</span></td>
+            <td class="td-title"><a href="https://www.asbestosfreeindia.org/2025/11/" target="_blank">Education Ministry Issues Formal Ban on Using Asbestos in KVS and JNV Schools — ETV Bharat</a><div class="excerpt">A significant BANI campaign victory: India's Ministry of Education formally bans asbestos from Kendriya Vidyalayas (KVS) and Jawahar Navodaya Vidyalayas (JNV). This is a direct result of BANI's sustained advocacy and NHRC's May 2024 intervention. The order mandates removal of existing asbestos roofing and prohibits use in new construction.</div></td>
+          </tr>
+          <tr data-kw="india asbestos not banned week carcinogen 72 countries 2025">
+            <td class="td-date">Oct 2025</td>
+            <td class="td-tag"><span class="tag">India Policy</span></td>
+            <td class="td-title"><a href="https://www.asbestosfreeindia.org/2025/10/" target="_blank">The Week Investigation: 72 Countries Have Banned Asbestos — India Is Not One of Them</a><div class="excerpt">The Week magazine's June 14, 2025 special report: India is one of the few remaining countries not banning a known carcinogen. Documents ACPMA's lobbying at MoEF, Ministry of Commerce and Labour Ministry. India's asbestos imports — primarily from Russia and Brazil — continue to grow despite WHO's unambiguous recommendation to stop all use of all forms of asbestos.</div></td>
+          </tr>
+          <tr data-kw="eternit schmidheiny verdict turin appeal 9 years sentence 2025 july">
+            <td class="td-date">Jul 2025</td>
+            <td class="td-tag"><span class="tag r">Eternit Bis Verdict</span></td>
+            <td class="td-title"><a href="https://www.asbestosfreeindia.org/2025/07/" target="_blank">Turin Court of Appeal Sentences Schmidheiny to 9 Years 6 Months for Manslaughter of 392 Victims</a><div class="excerpt">The Court of Assizes of Appeal in Turin finds Schmidheiny guilty of the manslaughter (with eventual intent) of 392 mesothelioma victims in the Casale Monferrato area, in the decade 1976–1986 when he managed Eternit. Compensation awarded: €5 million to Casale municipality; €500,000 to the Presidency of the Council of Ministers; tens of thousands of euros per individual victim. Case now before Court of Cassation.</div></td>
+          </tr>
+          <tr data-kw="eternit bis june 2025 closing arguments hearing Turin">
+            <td class="td-date">Jun 2025</td>
+            <td class="td-tag"><span class="tag r">Eternit Bis</span></td>
+            <td class="td-title"><a href="https://www.asbestosfreeindia.org/2025/06/" target="_blank">June 2025: Two Reports — Eternit Bis Closing Arguments; Prosecution on Causal Link</a><div class="excerpt">Two posts in June 2025 covering prosecutor closing arguments (Dr. Sara Panelli, Dr. Gianfranco Colace, Dr. Mariagiovanna Compare) before the Court of Assizes of Appeal in Turin; and defence closing by lawyers Astolfo Di Amato and Guido Carlo Alleva questioning causal link between 1976–1986 exposure and later mesothelioma deaths.</div></td>
+          </tr>
+          <tr data-kw="NHRC asbestos mine jharkhand complaint 2025 may">
+            <td class="td-date">May 2025</td>
+            <td class="td-tag"><span class="tag">NHRC</span></td>
+            <td class="td-title"><a href="https://www.asbestosfreeindia.org/2025/05/" target="_blank">NHRC Takes Cognisance of BANI Complaint on Jharkhand Abandoned Mine Contamination</a><div class="excerpt">The National Human Rights Commission (under new chairman Justice V. Ramasubramanian) acknowledges BANI's January 2025 complaint that 12 of 16 residential areas around abandoned Jharkhand asbestos mines show contamination — with asbestos-affected area having grown 20% over time. NHRC issues notices to relevant state and central agencies.</div></td>
+          </tr>
+          <tr data-kw="eternit schmidheiny verdict hearing april 2025 defence arguments">
+            <td class="td-date">Apr 2025</td>
+            <td class="td-tag"><span class="tag r">Eternit Bis</span></td>
+            <td class="td-title"><a href="https://www.asbestosfreeindia.org/2025/04/" target="_blank">April 2025: Defence Final Arguments — Schmidheiny's Lawyers Challenge Causal Link Before Turin Appeal Court</a><div class="excerpt">Lawyers Di Amato and Alleva argue (in March–April 2025 hearings) that the causal link between Schmidheiny-era Eternit operations (1976–1986) and mesothelioma deaths cannot be established for individual victims. They dispute the "accelerator effect" — the prosecution's argument that Schmidheiny's decade of management accelerated disease onset by 15–20 years.</div></td>
+          </tr>
+          <tr data-kw="eternit bis causal link epidemiology italy 2025 February magnani">
+            <td class="td-date">24 Feb 2025</td>
+            <td class="td-tag"><span class="tag r">Eternit Bis Trial</span></td>
+            <td class="td-title"><a href="https://www.asbestosfreeindia.org/2025/02/criminal-trials-in-italy-charging.html" target="_blank">Criminal Trials in Italy: The Delicate Question of Causal Link — Expert Scientists Return to Court (Silvana Mossano)</a><div class="excerpt">Comprehensive report: Prof. Corrado Magnani (prosecution expert) presents at Feb 17, 2025 hearing showing asbestos exposure reduces life expectancy by 15–20 years and that "people suffering from mesothelioma die earlier than the general population." His study covered 50,000 workers in 43 Italian companies. Defence expert Prof. Canzio Romano disputes using epidemiological results for individual causal determination. Barry Castleman notes the Naples Eternit Bis case was quashed on Feb 19, 2025 by the Court of Cassation and referred back to the Court of Appeal — risking statute-of-limitations expiry. Note from BANI: Eternit's Indian subsidiary history — from Asbestos Cement Ltd (1934) → Everest Building Products → Eternit Everest Ltd → Everest Industries Ltd (2003). Kymore plant estimated $52M remediation cost.</div></td>
+          </tr>
+          <tr data-kw="dario mirabelli epidemiologist mesothelioma register died obituary 2025 AFEVA">
+            <td class="td-date">14 Feb 2025</td>
+            <td class="td-tag"><span class="tag">Obituary</span></td>
+            <td class="td-title"><a href="https://www.asbestosfreeindia.org/2025/02/epidemiologist-dr-dario-mirabelli.html" target="_blank">Epidemiologist Dr. Dario Mirabelli, Former Head of Piedmont's Mesothelioma Register, Is No More</a><div class="excerpt">Dr. Dario Mirabelli (born 1953, Turin) died on February 9, 2025 aged 71 after a rapid illness. He coordinated the Piedmont Mesothelioma Register (ReNaM) for 20 years; authored 109 Medline-indexed publications on asbestos; confirmed that chrysotile (white) asbestos causes mesothelioma — disproving industry's central defence. He was due to testify again on February 17, 2025 in the Eternit Bis trial. Tributes from AFEVA, Prof. Benedetto Terracini, Dr. Barry Castleman and Dr. Gopal Krishna (BANI).</div></td>
+          </tr>
+          <tr data-kw="NHRC complaint asbestos mines jharkhand abandoned soil contamination 2025 annals global health">
+            <td class="td-date">12 Feb 2025</td>
+            <td class="td-tag"><span class="tag r">NHRC / Mines</span></td>
+            <td class="td-title"><a href="https://www.asbestosfreeindia.org/2025/02/complaint-filed-in-national-human.html" target="_blank">Complaint Filed in NHRC for Complete Stoppage of Exposure from Abandoned Asbestos Mines in Jharkhand</a><div class="excerpt">Complaint (27 Jan 2025) to NHRC, citing study published in Annals of Global Health (Jan 22, 2025) by Jadhav, Gawde, Veerapan, Choi and Arthur Frank: 12 of 16 residential areas around abandoned Jharkhand mines (Birsingh Hatu, Roro, Singijari, Tilaisud villages, West Singhbhum) contain asbestos; contamination has grown ~20% since mine closure (mine operated 1963–1983; total population 2,454 per 2011 census). Calls for scientific mine closure, remediation and health surveys. WHO estimates 107,000 occupational deaths/year; 1 mesothelioma death per 170 tonnes of asbestos consumed.</div></td>
+          </tr>
+          <tr data-kw="india asbestos import nikkei white chrysotile ban mining 2025 Navin Chawla emergency">
+            <td class="td-date">Feb 2025</td>
+            <td class="td-tag"><span class="tag">India Imports</span></td>
+            <td class="td-title"><a href="https://www.asbestosfreeindia.org/2025/02/india-continues-to-import-more-of-toxic.html" target="_blank">India Continues to Import More Toxic White Chrysotile Despite Banning Its Mining — Lessons from the Emergency Forgotten</a><div class="excerpt">Nikkei Asia investigation: India banned asbestos mining in 1993 but in 2023 accounts for 56.7% of all global asbestos imports (primary suppliers: Brazil and Russia). Links to Shah Commission of Inquiry (1977–78): Navin Chawla, a Union Home Ministry official, proposed constructing asbestos-roofed cells to "bake" political prisoners during the Emergency. Shah Commission (Interim Report I, Mar 11, 1978, para 11.47) documented this. Chawla passed away Feb 1, 2025.</div></td>
+          </tr>
+          <tr data-kw="eternit bis Turin 2025 January hearing resumption court assizes appeal">
+            <td class="td-date">Jan 2025</td>
+            <td class="td-tag"><span class="tag r">Eternit Bis</span></td>
+            <td class="td-title"><a href="https://www.asbestosfreeindia.org/2025/01/" target="_blank">January 2025: Turin Court of Assizes of Appeal Resumes After Further Scientific Inquiry Ordered</a><div class="excerpt">The Court of Assizes of Appeal in Turin resumes the Eternit Bis trial after ordering additional scientific investigation into the causal link question. Chief Justice Dr. Cristina Domaneschi instructs experts to adapt scientific language for non-specialist judges. Prof. Magnani and Dr. Mirabelli were scheduled for Feb 17, 2025 — Mirabelli died Feb 9.</div></td>
+          </tr>
+        </tbody>
+      </table></div>
+    </div>
+
+    <!-- ▓ 2024 ▓ -->
+    <div class="year-block closed" id="y2024">
+      <button class="yr-btn" onclick="toggleYr('y2024')">
+        <div class="yr-hd">
+          <span class="yr-num">2024</span>
+          <div class="yr-info"><span class="yr-cnt">13 Reports</span><span class="yr-sub">Jan (4) · Mar · Apr (2) · May · Aug · Sep · Nov (2) · Dec</span></div>
+          <span class="yr-arr">▾</span>
+        </div>
+      </button>
+      <div class="posts-wrap"><table class="post-index">
+        <thead><tr><th>Date</th><th>Tags</th><th>Report &amp; Summary</th></tr></thead>
+        <tbody>
+          <tr data-kw="NHRC asbestos notice white 2024 government ministries">
+            <td class="td-date">Dec 2024</td>
+            <td class="td-tag"><span class="tag">NHRC</span></td>
+            <td class="td-title"><a href="https://www.asbestosfreeindia.org/2024/12/" target="_blank">NHRC Issues Formal Notice on White Asbestos to Relevant Government Ministries</a><div class="excerpt">NHRC under Justice V. Ramasubramanian issues formal notices on white asbestos use and imports to Union Ministries of Health, Labour, Commerce, Environment and Chemicals — a step BANI has sought since 2000. This is a direct follow-up to BANI's NHRC complaint.</div></td>
+          </tr>
+          <tr data-kw="eternit bis Turin appeal November 2024 schmidheiny AFEVA">
+            <td class="td-date">Nov 2024</td>
+            <td class="td-tag"><span class="tag r">Eternit Bis</span></td>
+            <td class="td-title"><a href="https://www.asbestosfreeindia.org/2024/11/" target="_blank">November 2024: Two Reports — Eternit Bis Nearing Verdict; AFEVA Marks 50 Years of Casale Mesothelioma</a><div class="excerpt">Two posts: (1) Penultimate hearings of the Eternit Bis trial before the Court of Assizes of Appeal in Turin, with closing arguments entering their final phase. (2) AFEVA (Association of Asbestos Victims' Families) marks 50 years since mesothelioma was first identified as an Eternit-caused epidemic in Casale Monferrato — thousands of victims, their families, and Dr. Daniela Degiovanni commemorate the milestone.</div></td>
+          </tr>
+          <tr data-kw="asbestos india 50000 deaths import 2024 data">
+            <td class="td-date">Sep 2024</td>
+            <td class="td-tag"><span class="tag">India / Health</span></td>
+            <td class="td-title"><a href="https://www.asbestosfreeindia.org/2024/09/" target="_blank">New Delhi Still Imports Asbestos, Risking 50,000 Deaths a Year — AsiaNews Investigation</a><div class="excerpt">AsiaNews documents that India imports more asbestos than any country in the world, with annual imports from Brazil and Russia continuing to rise. Epidemiological projections suggest ~50,000 annual deaths at risk from ongoing exposure. India's share of global asbestos consumption is estimated at 15% — giving it a proportional share of WHO's 107,000 occupational deaths/year figure.</div></td>
+          </tr>
+          <tr data-kw="asbestos education ministry school 2024 KVS JNV process">
+            <td class="td-date">Aug 2024</td>
+            <td class="td-tag"><span class="tag g">India Policy</span></td>
+            <td class="td-title"><a href="https://www.asbestosfreeindia.org/2024/08/" target="_blank">Education Ministry Begins Process to Remove Asbestos from Central Schools — BANI Welcomes Move</a><div class="excerpt">Preliminary notifications from India's Ministry of Education signal intent to bar asbestos from KVS and JNV school buildings. BANI welcomes the move as a precursor to the formal 2025 ban order, while calling for extension to all government-funded educational institutions.</div></td>
+          </tr>
+          <tr data-kw="eternit bis May 2024 magnani epidemiology Turin court hearing">
+            <td class="td-date">May 2024</td>
+            <td class="td-tag"><span class="tag r">Eternit Bis</span></td>
+            <td class="td-title"><a href="https://www.asbestosfreeindia.org/2024/05/" target="_blank">May 2024: Prof. Magnani Presents Landmark 50,000-Worker Epidemiological Study at Turin Court</a><div class="excerpt">At the May 2024 hearing, Prof. Corrado Magnani presents his study of 50,000 workers in 43 Italian companies: in groups with greatest cumulative asbestos exposure, mesothelioma frequency is higher and disease onset earlier. Data presented on graphs showing frequency (y-axis) vs. latency period (x-axis) for three exposure-level groups — central evidence for the "accelerator effect" argument.</div></td>
+          </tr>
+          <tr data-kw="asbestos India 2024 April West Bengal court implementation">
+            <td class="td-date">Apr 2024</td>
+            <td class="td-tag"><span class="tag g">Courts/India</span></td>
+            <td class="td-title"><a href="https://www.asbestosfreeindia.org/2024/04/" target="_blank">April 2024: Two Reports — Calcutta HC Order Implementation Progress; Kymore Site Decontamination Demand</a><div class="excerpt">Two posts: (1) Progress assessment on implementation of the Calcutta High Court's 2017 order on asbestos-free West Bengal, including enforcement actions against asbestos factories in the state. (2) BANI renews demand for decontamination of the Kymore (Madhya Pradesh) Everest Industries site — 1 million tonnes of asbestos-contaminated soil affecting 3,000+ residents.</div></td>
+          </tr>
+          <tr data-kw="asbestos India 2024 March West Bengal court">
+            <td class="td-date">Mar 2024</td>
+            <td class="td-tag"><span class="tag g">Courts/India</span></td>
+            <td class="td-title"><a href="https://www.asbestosfreeindia.org/2024/03/" target="_blank">March 2024: Calcutta HC Renews Directions on Asbestos-Free West Bengal; BANI Analysis</a><div class="excerpt">Calcutta High Court issues fresh directions (March 2024) implementing the 2017 Ashis Mitra judgment, directing the West Bengal government to submit compliance reports on removal of asbestos from public buildings and factories.</div></td>
+          </tr>
+          <tr data-kw="Bihar asbestos factory Bihiya Bhojpur Ramco closure 2024 Ishwari Prasad JNU">
+            <td class="td-date">21 Jan 2024</td>
+            <td class="td-tag"><span class="tag">Bihar Campaign</span></td>
+            <td class="td-title"><a href="https://www.asbestosfreeindia.org/2024/01/closure-of-asbestos-factory-in-bihiya.html" target="_blank">Closure of Asbestos Factory in Bihiya, Bhojpur Will Be Genuine Tribute to Prof. Ishwari Prasad</a><div class="excerpt">Tribute to Prof. Ishwari Prasad (JNU economist, died 28 Dec 2023, aged 89), who championed Bihar's anti-asbestos movement. At a 2012 conference, he warned of "Singur-like unrest" if asbestos plants were not stopped. Bihar CM Nitish Kumar met anti-asbestos leaders at 1 Anne Marg, Patna on Feb 13, 2013, promising to "puncture" six planned asbestos factories. State Investment Promotion Board subsequently disapproved all six except Bihiya (Tamil Nadu-based Ramco company), which was already constructed — the last remaining target of BANI's Bihar campaign.</div></td>
+          </tr>
+          <tr data-kw="asbestos Bihar NHRC Eternit India January 2024 three reports">
+            <td class="td-date">Jan 2024</td>
+            <td class="td-tag"><span class="tag r">Eternit/India</span></td>
+            <td class="td-title"><a href="https://www.asbestosfreeindia.org/2024/01/" target="_blank">Three More January 2024 Reports — Eternit Bis 2024 Trial Calendar, Kymore Site, NHRC Outlook</a><div class="excerpt">Three further posts: (1) Eternit Bis 2024 trial schedule before the Turin Court of Assizes of Appeal. (2) Site visit documentation of Kymore asbestos factory (Madhya Pradesh), currently Everest Industries Ltd — formerly Turner &amp; Newall PLC and ETEX (Belgium/Eternit) subsidiary, with Canadian firm ECOH's environmental report estimating $52M remediation cost. (3) BANI's outlook for the newly appointed NHRC chairperson Justice V. Ramasubramanian.</div></td>
+          </tr>
+        </tbody>
+      </table></div>
+    </div>
+
+    <!-- ▓ 2023 ▓ -->
+    <div class="year-block closed" id="y2023">
+      <button class="yr-btn" onclick="toggleYr('y2023')">
+        <div class="yr-hd">
+          <span class="yr-num">2023</span>
+          <div class="yr-info"><span class="yr-cnt">7 Reports</span><span class="yr-sub">Apr (2) · Jun (2) · Oct (2) · Nov</span></div>
+          <span class="yr-arr">▾</span>
+        </div>
+      </button>
+      <div class="posts-wrap"><table class="post-index">
+        <thead><tr><th>Date</th><th>Tags</th><th>Report &amp; Summary</th></tr></thead>
+        <tbody>
+          <tr data-kw="iMig mesothelioma asbestos international group policy statement 2023 IARC WHO">
+            <td class="td-date">Oct 2023</td>
+            <td class="td-tag"><span class="tag">iMig / WHO</span></td>
+            <td class="td-title"><a href="https://www.asbestosfreeindia.org/2023/10/" target="_blank">International Mesothelioma Interest Group (iMig) General Policy Statement on Asbestos (Original: Feb 2019)</a><div class="excerpt">iMig's policy statement: All forms of asbestos are IARC Group 1 human carcinogens; there is no evidence for a safe threshold dose; asbestos causes 255,000 deaths/year worldwide (98.6% cancer; 37,000 mesothelioma); every death would be preventable in the absence of asbestos. 66 countries had banned asbestos at time of statement (2019). Supports WHO and ILO call to stop use of all types of asbestos. "iMig asserts that there is no safe use of asbestos."</div></td>
+          </tr>
+          <tr data-kw="eternit novara conviction schmidheiny appeal affirmed 2023 manslaughter">
+            <td class="td-date">Oct 2023</td>
+            <td class="td-tag"><span class="tag r">Eternit Novara</span></td>
+            <td class="td-title"><a href="https://www.asbestosfreeindia.org/2023/10/" target="_blank">Court of Appeal Affirms Novara Conviction — Schmidheiny Manslaughter Sentence Upheld</a><div class="excerpt">The Italian Court of Appeal affirms the Novara (Eternit Bis) manslaughter conviction of Schmidheiny — one of the three separate manslaughter conviction sets now before Italy's Court of Cassation. The Novara case involved the death of an Eternit worker from asbestosis.</div></td>
+          </tr>
+          <tr data-kw="asbestos india guardian al jazeera investigate 2023 time bomb">
+            <td class="td-date">Jun 2023</td>
+            <td class="td-tag"><span class="tag">Media</span></td>
+            <td class="td-title"><a href="https://www.asbestosfreeindia.org/2023/06/" target="_blank">Two Major International Investigations: The Guardian &amp; Al Jazeera on India's Asbestos Crisis</a><div class="excerpt">The Guardian (Dec 2022, re-published): "We are all exposed to it — the human face of India's asbestos time bomb." Al Jazeera (Dec 2022): "Why does India continue trading asbestos?" Both document India's unique position as the world's largest asbestos consumer with no ban — despite WHO's unambiguous position that all forms of asbestos cause cancer. Worker and community testimonies from Gujarat, Rajasthan, Maharashtra.</div></td>
+          </tr>
+          <tr data-kw="eternit novara trial 2023 November final hearing verdict">
+            <td class="td-date">Nov 2023</td>
+            <td class="td-tag"><span class="tag r">Eternit Novara</span></td>
+            <td class="td-title"><a href="https://www.asbestosfreeindia.org/2023/11/" target="_blank">November 2023: Final Hearing in Novara Eternit Bis Appeal — Verdict Expected</a><div class="excerpt">Report on the final hearing of the Novara Eternit Bis case before the Court of Appeal, ahead of the October 2023 verdict affirming the manslaughter conviction of Schmidheiny.</div></td>
+          </tr>
+          <tr data-kw="asbestos jharkhand tribal village mongabay 2023 Roro Hills mining">
+            <td class="td-date">Apr 2023</td>
+            <td class="td-tag"><span class="tag">Jharkhand</span></td>
+            <td class="td-title"><a href="https://www.asbestosfreeindia.org/2023/04/" target="_blank">Ghost of Asbestos Mining Continues to Haunt Tribal Villages in Jharkhand — Mongabay India (Reproduced)</a><div class="excerpt">Mongabay India documents the Roro Hills asbestos mine legacy: mine operated 1963–1983 in West Singhbhum district; decades after closure, asbestos fibres persist in soil and house dust; children play on contaminated ground; drinking water sources near contaminated soil. Basis for BANI's 2025 NHRC complaint citing the 2025 Annals of Global Health soil study.</div></td>
+          </tr>
+          <tr data-kw="asbestos india NHRC 2023 complaint policy supreme court">
+            <td class="td-date">Apr 2023</td>
+            <td class="td-tag"><span class="tag">NHRC</span></td>
+            <td class="td-title"><a href="https://www.asbestosfreeindia.org/2023/04/" target="_blank">BANI Files NHRC Complaint on Continued Imports in Defiance of WHO &amp; Supreme Court Directives</a><div class="excerpt">Comprehensive NHRC complaint documenting 28 years of non-compliance with the Supreme Court's January 27, 1995 verdict (Consumer Education &amp; Research Centre v. Union of India) and its January 21, 2011 reiteration — both directing governments to implement ILO-compliant rules for elimination of all forms of asbestos. The Labour Ministry's Advisory Committee compliance report has "yet to see the light of day."</div></td>
+          </tr>
+        </tbody>
+      </table></div>
+    </div>
+
+    <!-- ▓ 2022 ▓ -->
+    <div class="year-block closed" id="y2022">
+      <button class="yr-btn" onclick="toggleYr('y2022')">
+        <div class="yr-hd">
+          <span class="yr-num">2022</span>
+          <div class="yr-info"><span class="yr-cnt">6 Reports</span><span class="yr-sub">Jan (2) · May · Aug · Oct · Dec</span></div>
+          <span class="yr-arr">▾</span>
+        </div>
+      </button>
+      <div class="posts-wrap"><table class="post-index">
+        <thead><tr><th>Date</th><th>Tags</th><th>Report &amp; Summary</th></tr></thead>
+        <tbody>
+          <tr data-kw="eternit novara schmidheiny murder trial ARPA December 2022 Casale Monferrato D'Anna Brizio">
+            <td class="td-date">Dec 2022</td>
+            <td class="td-tag"><span class="tag r">Eternit Novara Trial</span></td>
+            <td class="td-title"><a href="https://www.asbestosfreeindia.org/2022/12/asbestos-kills-trial-of-stephan.html" target="_blank">Asbestos Kills: Trial of Schmidheiny — 12 December 2022 Hearing at Novara Court of Assizes (Silvana Mossano)</a><div class="excerpt">Defence expert Prof. D'Anna (University of Naples) argued asbestos fibres from "improper uses" (roofs, attics, playgrounds) exceeded those from the Eternit plant. ARPA engineer Enrico Brizio (Piedmont's environmental agency) challenged this: D'Anna maximised parameters for improper use and minimised them for the plant — reversing results by "hundreds of thousands of times." ARPA monitoring found improper-use contamination values "not comparable" with D'Anna's model results. Chief Justice Dr. Gianfranco Pezone admitted ARPA's testimony as useful for final assessment. 392 victims in the charge; all mesothelioma deaths.</div></td>
+          </tr>
+          <tr data-kw="asbestos jharkhand haunt tribal mine 2022 mongabay">
+            <td class="td-date">Oct 2022</td>
+            <td class="td-tag"><span class="tag">Jharkhand</span></td>
+            <td class="td-title"><a href="https://www.asbestosfreeindia.org/2022/10/" target="_blank">Mongabay India Publishes Investigation: Ghost of Asbestos Mining Haunts Tribal Village in Jharkhand</a><div class="excerpt">Mongabay India investigation into Roro Hills asbestos mine legacy — workers and villagers in West Singhbhum district, decades after the mine's 1983 closure, still exposed to fibres. Mine operational 1963–1983. BANI provides historical background on India's 30 functional asbestos mines till 2001 and mining in Rajasthan, Andhra Pradesh and Jharkhand continuing until 2014.</div></td>
+          </tr>
+          <tr data-kw="asbestos india 50000 deaths import asian news 2022">
+            <td class="td-date">Aug 2022</td>
+            <td class="td-tag"><span class="tag">India / Health</span></td>
+            <td class="td-title"><a href="https://www.asbestosfreeindia.org/2022/08/" target="_blank">New Delhi Still Imports Asbestos, Risking 50,000 Deaths a Year — AsiaNews</a><div class="excerpt">AsiaNews report: India continues to import more asbestos than any other country despite WHO's clear evidence of carcinogenicity. The estimated 50,000 annual deaths reflects 1 death per 170 tonnes consumed, applied to India's ~300,000 tonne/year import volume (2013 baseline). Long latency (10–35 years) means past exposures are still generating deaths today.</div></td>
+          </tr>
+          <tr data-kw="asbestos india ban railways phase out 2022 Hindustan Times">
+            <td class="td-date">May 2022</td>
+            <td class="td-tag"><span class="tag g">Railways / Policy</span></td>
+            <td class="td-title"><a href="https://www.asbestosfreeindia.org/2022/05/" target="_blank">Indian Railways Phasing Out Asbestos as a Suspected Health Hazard — Hindustan Times</a><div class="excerpt">Indian Railways announces a programme to phase asbestos out of all rolling stock and station infrastructure. Hindustan Times covers the announcement. BANI notes this is a positive but partial step — manufacturing and import must also be banned. Railways had used asbestos in brake linings, insulation panels and station roof sheeting.</div></td>
+          </tr>
+          <tr data-kw="Bihar West Bengal asbestos factories 2022 Calcutta HC LiveLaw ban">
+            <td class="td-date">Jan 2022</td>
+            <td class="td-tag"><span class="tag g">State Policy</span></td>
+            <td class="td-title"><a href="https://www.asbestosfreeindia.org/2022/01/" target="_blank">Bihar Revokes Clearances for Asbestos Factories; Calcutta HC Order Paves Way for Asbestos-Free West Bengal — Two Reports</a><div class="excerpt">Post 1: Bihar State Pollution Control Board revokes NOC for Nibhi Industries' Giddha (Koilwar, Bhojpur) asbestos factory citing non-compliance with Air and Water Acts. Bihar sources reveal loans raised for the factory were diverted to set up a unit in Sri Lanka. Post 2: LiveLaw covers the Calcutta High Court's order implementing the 2017 asbestos-free West Bengal ruling (Ashis Mitra v. State of West Bengal), drawing on the Supreme Court's 1995 Consumer Education verdict.</div></td>
+          </tr>
+        </tbody>
+      </table></div>
+    </div>
+
+    <!-- ▓ 2021 ▓ -->
+    <div class="year-block closed" id="y2021">
+      <button class="yr-btn" onclick="toggleYr('y2021')">
+        <div class="yr-hd">
+          <span class="yr-num">2021</span>
+          <div class="yr-info"><span class="yr-cnt">15 Reports</span><span class="yr-sub">Feb · Mar · Apr · Jun · Jul (2) · Aug (4) · Sep · Oct (2) · Nov · Dec</span></div>
+          <span class="yr-arr">▾</span>
+        </div>
+      </button>
+      <div class="posts-wrap"><table class="post-index">
+        <thead><tr><th>Date</th><th>Tags</th><th>Report &amp; Summary</th></tr></thead>
+        <tbody>
+          <tr data-kw="eternit novara conviction schmidheiny manslaughter 392 2021 court assizes">
+            <td class="td-date">Nov 2021</td>
+            <td class="td-tag"><span class="tag r">Eternit Novara</span></td>
+            <td class="td-title"><a href="https://www.asbestosfreeindia.org/2021/11/" target="_blank">Schmidheiny Convicted at Novara Court of Assizes for Manslaughter of 392 Casale Monferrato Mesothelioma Victims</a><div class="excerpt">The Court of Assizes of Novara convicts Schmidheiny of manslaughter (with eventual intent) for the deaths of 392 mesothelioma victims in Casale Monferrato and surroundings, in the decade 1976–1986 during his management of Eternit. The 1,000-page judgment applies epidemiological science (statistical laws) to individual cases, following the framework: "one cannot simply apply the data to individual cases" but "due attention must be paid to the presence of biological information." This conviction is now being appealed to Italy's Court of Cassation.</div></td>
+          </tr>
+          <tr data-kw="Morris Greenberg obituary Collegium Ramazzini asbestos WHO UK 2021 Barry Castleman">
+            <td class="td-date">Aug 2021</td>
+            <td class="td-tag"><span class="tag">Obituary</span></td>
+            <td class="td-title"><a href="https://www.asbestosfreeindia.org/2021/08/legacy-of-collegium-ramazzini-fellow-dr.html" target="_blank">Legacy of Collegium Ramazzini Fellow Dr. Morris Greenberg Survives — Barry Castleman</a><div class="excerpt">Dr. Morris Greenberg (UK Medical Inspector of Factories, died 19 Aug 2021) published the UK Mesothelioma Registry report in 1974, documenting one case where exposure was as short as one day (sawing asbestos sheets). In 1999, he blocked a misleading WHO "Asbestos in Buildings" report. At age ~80, he stood in Rome at the Rotterdam Convention protests. Collegium Ramazzini Award recipient 2011. Tributes: Dr. Phil Landrigan, Dr. Richard Lemen, Dr. Arthur Frank, Laurie Kazan-Allen (IBAS), Dr. Gopal Krishna (BANI).</div></td>
+          </tr>
+          <tr data-kw="asbestos NHRC WHO BANI 2021 August report reference annual">
+            <td class="td-date">Aug 2021</td>
+            <td class="td-tag"><span class="tag g">NHRC / WHO</span></td>
+            <td class="td-title"><a href="https://www.asbestosfreeindia.org/2021/08/" target="_blank">NHRC Annual Report 2020–21 Explicitly References BANI &amp; WHO Work on Asbestos — Four Reports</a><div class="excerpt">The National Human Rights Commission's 2020–21 annual report explicitly references BANI's research and WHO health criteria as authoritative sources on asbestos hazards — a recognition of BANI's 21-year advocacy campaign. Four posts analyse the NHRC report, its language on asbestos, and the implications for BANI's pending recommendations to the Commission.</div></td>
+          </tr>
+          <tr data-kw="eternit novara schmidheiny 2021 expert testimony magnani mirabelli closing">
+            <td class="td-date">Sep–Oct 2021</td>
+            <td class="td-tag"><span class="tag r">Eternit Novara Trial</span></td>
+            <td class="td-title"><a href="https://www.asbestosfreeindia.org/2021/09/" target="_blank">Sep–Oct 2021: Three Reports — Novara Court of Assizes: Expert Testimony &amp; Closing Arguments</a><div class="excerpt">Three reports covering the expert witness phase at the Novara Court of Assizes: Prof. Corrado Magnani and Dr. Dario Mirabelli present their joint epidemiological evidence on asbestos and mesothelioma risk — the same body of work later presented at the Turin Court of Assizes of Appeal in February 2025. Defence closing arguments challenge statistical applicability to individual cases.</div></td>
+          </tr>
+        </tbody>
+      </table></div>
+    </div>
+
+    <!-- ▓ 2020 ▓ -->
+    <div class="year-block closed" id="y2020">
+      <button class="yr-btn" onclick="toggleYr('y2020')">
+        <div class="yr-hd">
+          <span class="yr-num">2020</span>
+          <div class="yr-info"><span class="yr-cnt">8 Reports</span><span class="yr-sub">Jan · May · Jun · Sep (2) · Nov · Dec (2)</span></div>
+          <span class="yr-arr">▾</span>
+        </div>
+      </button>
+      <div class="posts-wrap"><table class="post-index">
+        <thead><tr><th>Date</th><th>Tags</th><th>Report &amp; Summary</th></tr></thead>
+        <tbody>
+          <tr data-kw="Bihar pollution control board asbestos Nibhi factory decontamination 2020 Giddha Koilwar">
+            <td class="td-date">Sep 2020</td>
+            <td class="td-tag"><span class="tag g">Bihar / PCB</span></td>
+            <td class="td-title"><a href="https://www.asbestosfreeindia.org/2020/09/bihar-pollution-control-board-yet-to.html" target="_blank">Bihar PCB Cancels NOC for Nibhi Industries Asbestos Factory in Giddha, Koilwar — Yet to Order Decontamination</a><div class="excerpt">Bihar State PCB revokes emission and discharge consent for Tamil Nadu-based Nibhi Industries' 100,000 MT asbestos plant (15 acres, Giddha village, Koilwar block, Bhojpur) — citing non-compliance with Air and Water Pollution Acts. BANI calls for: (1) site decontamination, (2) health survey of villagers and Trident B.Ed. College staff and workers, (3) compensation for victims. Bihar Legislative Council Chairman Awadhesh Narain Singh: "Buying asbestos is akin to buying cancer." Prof. Colin L. Soskolne (University of Alberta): asbestos diseases have latency of "5–50 years."</div></td>
+          </tr>
+          <tr data-kw="asbestos Bihar free 2020 September BSPCB India factory">
+            <td class="td-date">Sep 2020</td>
+            <td class="td-tag"><span class="tag">Bihar Campaign</span></td>
+            <td class="td-title"><a href="https://www.asbestosfreeindia.org/2020/09/" target="_blank">September 2020: Bihar Poised to Be India's First Major State Free of Operational Asbestos Factories</a><div class="excerpt">With BSPCB's cancellation orders, Bihar is on the cusp of being India's first major state free of operational asbestos factories. BANI calls for comprehensive decontamination of all factory sites — Vaishali, Koilwar and Bihiya — and victim health surveys. Bihar's anti-asbestos movement was led by Khet Bachao Jeevan Bachao Jan Sangharsh Committee (KBJBJC), Left and socialist parties, and Patna Asbestos Virodhi Nagrik Manch.</div></td>
+          </tr>
+          <tr data-kw="asbestos COVID 2020 lung health non compliance Supreme Court India">
+            <td class="td-date">Nov–Dec 2020</td>
+            <td class="td-tag"><span class="tag">India Policy</span></td>
+            <td class="td-title"><a href="https://www.asbestosfreeindia.org/2020/11/" target="_blank">Nov–Dec 2020: Four Reports — COVID &amp; Asbestos Lung Disease; Non-Compliance with Supreme Court Orders</a><div class="excerpt">Four reports across November and December 2020: (1) COVID-19 and asbestos-damaged lung synergy — workers with prior asbestos exposure face heightened COVID mortality risk. (2) Supreme Court's 1995 and 2011 orders on 40-year worker health records remain unimplemented. (3) Update on abandoned mine contamination in Rajasthan and Andhra Pradesh. (4) BANI's calls for emergency policy action amid the pandemic.</div></td>
+          </tr>
+        </tbody>
+      </table></div>
+    </div>
+
+    <!-- ▓ 2017–2019 ▓ -->
+    <div class="year-block closed" id="y1719">
+      <button class="yr-btn" onclick="toggleYr('y1719')">
+        <div class="yr-hd">
+          <span class="yr-num">2017–19</span>
+          <div class="yr-info"><span class="yr-cnt">28 Reports</span><span class="yr-sub">2017: 13 · 2018: 8 · 2019: 7</span></div>
+          <span class="yr-arr">▾</span>
+        </div>
+      </button>
+      <div class="posts-wrap"><table class="post-index">
+        <thead><tr><th>Date</th><th>Tags</th><th>Report &amp; Summary</th></tr></thead>
+        <tbody>
+          <tr data-kw="iMig mesothelioma asbestos policy 2019 international WHO IARC Group 1">
+            <td class="td-date">Apr 2019</td>
+            <td class="td-tag"><span class="tag">iMig / WHO</span></td>
+            <td class="td-title"><a href="https://www.asbestosfreeindia.org/2019/04/blog-post.html" target="_blank">iMig General Policy Statement on Asbestos — "There Is No Safe Use of Asbestos" (20 Feb 2019)</a><div class="excerpt">iMig (International Mesothelioma Interest Group): All forms of asbestos are IARC Group 1 human carcinogens; no threshold dose; 255,000 deaths/year (98.6% cancer); latency between exposure and disease is "considerable"; asbestos does not detoxify; growing evidence that new mesothelioma incidence is driven by environmental (not just occupational) exposure. Supports WHO/ILO total ban. As of 2019, 66 countries had banned asbestos.</div></td>
+          </tr>
+          <tr data-kw="Rotterdam Convention india chrysotile 2019 blocking PIC list">
+            <td class="td-date">Apr 2019</td>
+            <td class="td-tag"><span class="tag">Rotterdam Conv.</span></td>
+            <td class="td-title"><a href="https://www.asbestosfreeindia.org/2019/04/" target="_blank">India Again Blocks Chrysotile Listing at Rotterdam Convention — 9th Consecutive Failure to Achieve Consensus</a><div class="excerpt">For the ninth time, India joins Russia, Kazakhstan and Zimbabwe in blocking chrysotile asbestos from the Rotterdam Convention's PIC list. BANI documents how Russia and Kazakhstan (representing 82% of global asbestos exports) dictate India's Geneva position. ACPMA (India's asbestos industry association) is named as one of 15 lobby organisations sustaining the Convention's crisis.</div></td>
+          </tr>
+          <tr data-kw="Supreme Court ILO asbestos non-compliance 2018 Dr Gopal Krishna BANI Times of India">
+            <td class="td-date">May 2018</td>
+            <td class="td-tag"><span class="tag r">Supreme Court</span></td>
+            <td class="td-title"><a href="https://www.asbestosfreeindia.org/2018/05/non-compliance-with-supreme-courts.html" target="_blank">Non-Compliance with Supreme Court's Order on ILO-Compliant Rules on Asbestos — Dr. Gopal Krishna, BANI</a><div class="excerpt">Dr. Krishna analyses 23 years of non-compliance with the Supreme Court's Jan 27, 1995 verdict and Jan 21, 2011 order: both directed central and state governments to implement ILO-compliant rules for asbestos elimination. The Labour Ministry's Advisory Committee compliance report "has yet to see the light of day." Times of India coverage: "Asbestos: Still around, still deadly." BANI statement: "Safe and controlled use of asbestos is not possible. It has not been possible for all the countries which have banned it. It is impossible in India too."</div></td>
+          </tr>
+          <tr data-kw="Maharashtra asbestos ban regional plan 2018 Fadnavis notification 11 regions">
+            <td class="td-date">May 2018</td>
+            <td class="td-tag"><span class="tag g">Maharashtra</span></td>
+            <td class="td-title"><a href="https://www.asbestosfreeindia.org/2018/05/bani-appreciates-maharashtra-govt.html" target="_blank">BANI Appreciates Maharashtra Government's "No Use of Asbestos" Notification in 11 Regional Plans</a><div class="excerpt">Open letter to CM Devendra Fadnavis welcoming Maharashtra's notification under Regional &amp; Town Planning Act, 1966 banning asbestos from tourism infrastructure in 11 Regional Plans (2011–2031): Wardha, Bhandara, Gondia, Dhule, Nandurbar, Parbhani, Beed, Hingoli, Usmanabad, Yavatmal, Buldhana — plus Thane-Palghar-Raigad and Nanded regions. BANI: "This step has set an example for the centre and other states."</div></td>
+          </tr>
+          <tr data-kw="Kymore asbestos factory Everest Industries contamination 2018 January Madhya Pradesh ECOH">
+            <td class="td-date">Jan 2018</td>
+            <td class="td-tag"><span class="tag">Kymore/MP</span></td>
+            <td class="td-title"><a href="https://www.asbestosfreeindia.org/2018/01/" target="_blank">January 2018: Kymore Contamination Update — 1 Million Tonnes Contaminated Soil, $52M Remediation Cost</a><div class="excerpt">Update on Kymore asbestos factory site (Everest Industries Ltd / former Eternit Everest / former Turner &amp; Newall PLC and ETEX Belgium): Canadian firm ECOH estimated 1 million tonnes of asbestos-contaminated surface soil with 70% asbestos concentration at some points, on 600,000 sq. metres of land where 3,000+ people currently live. ECOH's $52M remediation estimate. The Kymore plant (Vijayraghavgarh tehsil, Katni district, MP) remains operational. Population of Kymore: ~20,000.</div></td>
+          </tr>
+          <tr data-kw="Rotterdam Convention COP8 india chrysotile asbestos 2017 Arthur Frank affidavit">
+            <td class="td-date">Apr 2017</td>
+            <td class="td-tag"><span class="tag">Rotterdam Conv.</span></td>
+            <td class="td-title"><a href="https://www.asbestosfreeindia.org/2017/04/why-india-should-support-inclusion-of.html" target="_blank">Why India Should Support Chrysotile Listing at Rotterdam Convention COP8 — BANI Letter to MoEF</a><div class="excerpt">Open letter to Joint Secretary Ajay Tyagi (MoEF) arguing India should support African countries' proposal for 75% majority voting on PIC listings when consensus is blocked by asbestos producers. Russia appointed 7 of its 33 representatives to the Inter-Sessional Working Group — compared to 1–2 for most countries. Cites Prof. Arthur Frank's 216-page notarized affidavit (Dec 2016) on chrysotile carcinogenicity. Kazakhstan CEO misrepresented to media that Rotterdam COP "concluded chrysotile is not dangerous" — a "fraudulent misrepresentation" of documented facts.</div></td>
+          </tr>
+          <tr data-kw="Calcutta High Court West Bengal asbestos 2017 order Ashis Mitra ban">
+            <td class="td-date">Jul 2017</td>
+            <td class="td-tag"><span class="tag g">Calcutta HC</span></td>
+            <td class="td-title"><a href="https://www.asbestosfreeindia.org/2017/07/" target="_blank">Calcutta High Court's Landmark Order (21 July 2017) Paves Way for Asbestos-Free West Bengal &amp; India</a><div class="excerpt">Division Bench (Acting CJ Nishita Mhatre and Justice Tapabrata Chakraborty) in Ashis Mitra v. State of West Bengal draws on the Supreme Court's 1995 Consumer Education verdict to issue directions toward an asbestos-free West Bengal — becoming a template for India-wide ban advocacy. LiveLaw coverage highlighted by BANI as "Calcutta High Court's Order Paves Way For Asbestos Free West Bengal &amp; India."</div></td>
+          </tr>
+        </tbody>
+      </table></div>
+    </div>
+
+    <!-- ▓ 2014–2016 ▓ -->
+    <div class="year-block closed" id="y1416">
+      <button class="yr-btn" onclick="toggleYr('y1416')">
+        <div class="yr-hd">
+          <span class="yr-num">2014–16</span>
+          <div class="yr-info"><span class="yr-cnt">22 Reports</span><span class="yr-sub">2014: 6 · 2015: 18 · 2016: 3</span></div>
+          <span class="yr-arr">▾</span>
+        </div>
+      </button>
+      <div class="posts-wrap">
+        <div class="callout"><strong>May 2015 was a mass archive upload month</strong> — 17 historical BANI reports published simultaneously, documenting the campaign's body of evidence from WHO, ILO, CPCB, Rotterdam Convention, Supreme Court and victim testimonies.</div>
+        <table class="post-index">
+          <thead><tr><th>Date</th><th>Tags</th><th>Report &amp; Summary</th></tr></thead>
+          <tbody>
+            <tr data-kw="Court Cassation Italy Eternit overturned statute limitations 2014 schmidheiny Guariniello">
+              <td class="td-date">Nov–Dec 2014</td>
+              <td class="td-tag"><span class="tag r">Court of Cassation</span></td>
+              <td class="td-title"><a href="https://www.asbestosfreeindia.org/2014/12/" target="_blank">Italy's Court of Cassation Overturns Eternit I Conviction on Statute of Limitations — Victims Left Without Justice</a><div class="excerpt">November 2014: Court of Cassation Deputy AG Francesco Mauro Iacoviello requests statute-of-limitations bar, overturning Schmidheiny's 18-year sentence. Prosecutor Guariniello: "This is not justice." AFEVA President Romana Blasotti Pavesi: "It's hard to swallow." Dr. Daniela Degiovanni (oncologist): "All our hopes were dashed." The morning after, Heinz Pauli emailed Azulay: "I would like to express my deep gratitude for the help you have offered." BANI note: Eternit India history — Asbestos Cement Ltd (1934, Maharashtra) → Everest Building Products Ltd → Eternit Everest Ltd → Everest Industries Ltd (2003). Indian govt lowered asbestos import duties by 68% during 1995–2000; ETEX sold its stake in 2001 shortly before Belgium's asbestos ban.</div></td>
+            </tr>
+            <tr data-kw="Rotterdam COP7 chrysotile 2015 Russia Kazakhstan India blocking postponed">
+              <td class="td-date">May 2015</td>
+              <td class="td-tag"><span class="tag">Rotterdam Conv.</span></td>
+              <td class="td-title"><a href="https://www.asbestosfreeindia.org/2015/05/govt-must-make-india-asbestos-free-by.html" target="_blank">Government Must Make India Asbestos Free — Rotterdam COP7 Postpones Chrysotile Listing Again</a><div class="excerpt">Rotterdam Convention COP7 (May 2015) postpones chrysotile listing for the 6th time — blocked by Russia, Kyrgyzstan, Kazakhstan and Zimbabwe. India's own Inventory of Hazardous Chemicals Import lists asbestos at No. 26 of 180 hazardous chemicals, yet India continues to allow imports. UN Transport: Chrysotile asbestos = Hazard Class 9, UN No. 2590 (dangerous goods). India bans mining (since 1986 directive) but allows import — "bizarre irrationality" per BANI. All other forms of asbestos (crocidolite, amosite, actinolite, tremolite, anthophyllite) already in PIC list; only chrysotile remains unlisted.</div></td>
+            </tr>
+            <tr data-kw="asbestos india 2015 archive WHO ILO CPCB victim testimonies white asbestos bill 17 reports">
+              <td class="td-date">May 2015</td>
+              <td class="td-tag"><span class="tag">Archive (17 posts)</span></td>
+              <td class="td-title"><a href="https://www.asbestosfreeindia.org/2015/05/" target="_blank">May 2015: 16 Further Historical Reports — Comprehensive Archive on India's Asbestos Campaign</a><div class="excerpt">16 historical posts covering: WHO EHC 203 (Chrysotile Asbestos); ILO Asbestos Convention C162 (1986); CPCB Human Health Risk Assessment in Asbestos Industries; Canada's role as asbestos exporter despite domestic knowledge of dangers; asbestos in Indian armed forces, railways and government buildings; victim testimonies from Ahmedabad, Mumbai, Chennai and Kymore; and the White Asbestos Bill (Rajya Sabha 2009) campaign history from 2009–2015.</div></td>
+            </tr>
+            <tr data-kw="asbestos India 2016 Rotterdam Alang shipbreaking Gujarat workers">
+              <td class="td-date">2016</td>
+              <td class="td-tag"><span class="tag">2016 Reports</span></td>
+              <td class="td-title"><a href="https://www.asbestosfreeindia.org/2016/" target="_blank">2016: Three Reports — Rotterdam COP8 Preparation; Alang Shipbreaking Asbestos Hazard; BANI Advocacy</a><div class="excerpt">Three reports: (1) Pre-COP8 preparation: BANI submission to MoEF on why India must support chrysotile listing. (2) Alang shipbreaking yard (Gujarat) — asbestos-containing vessels from Europe and Japan dismantled by unprotected workers; asbestos in insulation, pipe lagging and gaskets. (3) BANI advocacy review and campaign strategy for 2017.</div></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ▓ 2011–2013 ▓ -->
+    <div class="year-block closed" id="y1113">
+      <button class="yr-btn" onclick="toggleYr('y1113')">
+        <div class="yr-hd">
+          <span class="yr-num">2011–13</span>
+          <div class="yr-info"><span class="yr-cnt">~220 Reports</span><span class="yr-sub">Most intensive period — Eternit trial, White Asbestos Bill, 18-year sentence</span></div>
+          <span class="yr-arr">▾</span>
+        </div>
+      </button>
+      <div class="posts-wrap">
+        <div class="callout"><strong>2011–2013 were the most intensive years</strong> of BANI's journal: 220+ posts across three years, covering the White Asbestos Bill legislative campaign, intensive Eternit trial coverage, and Schmidheiny's eventual 2013 conviction.</div>
+        <table class="post-index">
+          <thead><tr><th>Date</th><th>Tags</th><th>Report &amp; Summary</th></tr></thead>
+          <tbody>
+            <tr data-kw="eternit Turin conviction schmidheiny 18 years 2013 appeal May September">
+              <td class="td-date">May–Sep 2013</td>
+              <td class="td-tag"><span class="tag r">Eternit I Conviction</span></td>
+              <td class="td-title"><a href="https://www.asbestosfreeindia.org/2013/05/" target="_blank">Turin Court of Appeal Sentences Schmidheiny to 18 Years — First Criminal Conviction of a Multinational's Leadership for Environmental Disaster</a><div class="excerpt">In 2013, Turin's Court of Appeal sentences Schmidheiny to 18 years for wilful environmental disaster ("one of the first sentences in the world to criminally convict the top management of a multinational corporation for structural and long-term environmental disaster"). Sigfrido Ranucci (RAI): "If upheld by the Court of Cassation, it could have led to many other trials in Europe." Six BANI posts cover the verdict, victim reactions, implications for India, and the Schmidheiny-Bellodi PR machine history.</div></td>
+            </tr>
+            <tr data-kw="Bihar asbestos Patna conference 2012 Collegium Ramazzini Ishwari Prasad December declaration">
+              <td class="td-date">Dec 2012</td>
+              <td class="td-tag"><span class="tag">Bihar Campaign</span></td>
+              <td class="td-title"><a href="https://www.asbestosfreeindia.org/2012/11/" target="_blank">Nov–Dec 2012: Five Reports — Eternit Verdict Anticipated; Patna Collegium Ramazzini Conference; Patna Declaration</a><div class="excerpt">Five posts: Anticipation of the Eternit verdict; coverage of the Collegium Ramazzini Round Table at the Bihar Legislative Council Conference (24 Dec 2012), where Prof. Ishwari Prasad (JNU), Dr. Barry Castleman, Chairman of Bihar Legislative Council and leaders from Left and socialist parties signed the "Patna Declaration" demanding prohibition on asbestos products and occupational health infrastructure in Bihar.</div></td>
+            </tr>
+            <tr data-kw="eternit trial Turin 2012 September 22 reports Schmidheiny live court">
+              <td class="td-date">Sep 2012</td>
+              <td class="td-tag"><span class="tag r">Eternit Trial (22)</span></td>
+              <td class="td-title"><a href="https://www.asbestosfreeindia.org/2012/09/" target="_blank">September 2012: 22 Reports — Live Daily Coverage of Eternit I Trial at Turin Court of Assizes</a><div class="excerpt">The single most intensive month in BANI's history: 22 posts covering daily proceedings of Eternit I (Schmidheiny's first trial at Turin Court of Assizes), including expert testimony on mesothelioma causation by Dr. Mirabelli and Prof. Magnani, victim statements from Casale Monferrato, prosecution arguments on Schmidheiny's knowledge of asbestos dangers since the 1970s, and the defence's "controlled use" arguments.</div></td>
+            </tr>
+            <tr data-kw="asbestos white bill 2012 India parliament April May Rajya Sabha 8 reports">
+              <td class="td-date">Apr–May 2012</td>
+              <td class="td-tag"><span class="tag">White Asbestos Bill</span></td>
+              <td class="td-title"><a href="https://www.asbestosfreeindia.org/2012/04/" target="_blank">April–May 2012: 8 Reports — White Asbestos (Ban on Use and Import) Bill 2009 Campaign in Parliament</a><div class="excerpt">Eight posts on the White Asbestos Bill's progress in the Rajya Sabha (introduced 2009); BANI's advocacy with parliamentarians from Left, socialist and regional parties; ACPMA's counter-lobbying; India's Inventory of Hazardous Chemicals lists asbestos at No. 26 yet imports are unrestricted. Union Ministry of Consumer Affairs Secretary in 2004 stated he would have banned asbestos-laden products if empowered to do so.</div></td>
+            </tr>
+            <tr data-kw="white asbestos bill 2011 February 38 reports Supreme Court ILO order peak">
+              <td class="td-date">Feb 2011</td>
+              <td class="td-tag"><span class="tag">Legislative (38 posts)</span></td>
+              <td class="td-title"><a href="https://www.asbestosfreeindia.org/2011/02/" target="_blank">February 2011: 38 Reports — Peak of BANI's Legislative Campaign; Supreme Court Jan 2011 Order on ILO-Compliant Rules</a><div class="excerpt">BANI's single most active month: 38 posts covering the Supreme Court's January 21, 2011 order reiterating the 1995 verdict's directive for ILO-compliant asbestos rules; parliamentary lobbying for the White Asbestos Bill; union mobilisation (Building and Wood Workers' International); international support letters from IBAS, IARC, Collegium Ramazzini; and Canada's active counter-lobbying against the Indian ban bill.</div></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ▓ 2007–2010 ▓ -->
+    <div class="year-block closed" id="y0710">
+      <button class="yr-btn" onclick="toggleYr('y0710')">
+        <div class="yr-hd">
+          <span class="yr-num">2007–10</span>
+          <div class="yr-info"><span class="yr-cnt">~130 Reports</span><span class="yr-sub">Founding years — establishing the evidence base for India's ban campaign</span></div>
+          <span class="yr-arr">▾</span>
+        </div>
+      </button>
+      <div class="posts-wrap">
+        <div class="callout"><strong>2007–2010</strong> are BANI's founding years as a journal, establishing the core evidence base: Russia exporting 152,820 MT chrysotile to India (2006); Canada's "immoral" exports; India blocking Rotterdam Convention; Supreme Court's 1995 order (Rs 1 lakh compensation, 40-year health records); ILO Convention C162; CPCB occupational health studies.</div>
+        <table class="post-index">
+          <thead><tr><th>Date</th><th>Tags</th><th>Report &amp; Summary</th></tr></thead>
+          <tbody>
+            <tr data-kw="asbestos India CPCB 2010 December health risk industry 24 reports occupational">
+              <td class="td-date">Dec 2010</td>
+              <td class="td-tag"><span class="tag">CPCB (24 posts)</span></td>
+              <td class="td-title"><a href="https://www.asbestosfreeindia.org/2010/12/" target="_blank">December 2010: 24 Reports — CPCB Human Health Risk Assessment in Asbestos-Based Industries</a><div class="excerpt">24 posts covering the Central Pollution Control Board's comprehensive Human Health Risk Assessment in asbestos-based industries across India: occupational exposure measurements in asbestos cement, jointing and packing, textiles and brake lining industries; health outcomes documented; non-compliance with Supreme Court's 40-year health record directives; recommendations for elimination. Available at CPCB website.</div></td>
+            </tr>
+            <tr data-kw="asbestos India Rotterdam 2009 April 11 reports blocking chrysotile vested interests">
+              <td class="td-date">Apr 2009</td>
+              <td class="td-tag"><span class="tag">Rotterdam (11 posts)</span></td>
+              <td class="td-title"><a href="https://www.asbestosfreeindia.org/2009/04/" target="_blank">April 2009: 11 Reports — India Blocks Rotterdam Convention Chrysotile Listing; Vested Interests Documented</a><div class="excerpt">India joins Russia, Kazakhstan and Zimbabwe in blocking chrysotile asbestos from Rotterdam Convention's PIC list for the fourth consecutive time. BANI documents how ACPMA (Asbestos Cement Products Manufacturers' Association) — representing the industry consuming imports — dictates India's Geneva position, overriding WHO, ILO and IARC recommendations. Russia and Kazakhstan represent 82% of global asbestos exports to India.</div></td>
+            </tr>
+            <tr data-kw="asbestos India 2008 October 23 reports import Russia Canada 152820 MT">
+              <td class="td-date">Oct 2008</td>
+              <td class="td-tag"><span class="tag">Imports (23 posts)</span></td>
+              <td class="td-title"><a href="https://www.asbestosfreeindia.org/2008/10/" target="_blank">October 2008: 23 Reports — Russia Exports 152,820 MT Chrysotile to India; Canada's Role; Industry Lobby</a><div class="excerpt">23 posts: Russia exported 152,820 MT of chrysotile asbestos to India in 2006, making India the world's largest consumer. Dr. Nikolai F. Izmerov (Russian Occupational Health Institute) presented "Chrysotile: Russian Experience in Occupational Health" at Montreal conference (May 2006), defending chrysotile use. BANI analysis: "Asbestos kills Americans, Europeans, Australians and Japanese but not Indians?" documents industry's implicit double standard. Canada's export of asbestos to India called "immoral" by Queen's University Journal.</div></td>
+            </tr>
+            <tr data-kw="asbestos India 2008 February 19 reports Supreme Court 1995 ILO convention 3000 products founding">
+              <td class="td-date">Feb 2008</td>
+              <td class="td-tag"><span class="tag">Founding (19 posts)</span></td>
+              <td class="td-title"><a href="https://www.asbestosfreeindia.org/2008/02/" target="_blank">February 2008: 19 Foundational Reports — Supreme Court 1995 Verdict; ILO C162; Asbestos in 3,000+ Products</a><div class="excerpt">19 foundational posts: (1) Supreme Court 1995 verdict: Rs 1 lakh compensation; 40-year worker health records; ILO-compliant rules; insurance under ESI Act or Workmen's Compensation Act. (2) ILO Asbestos Convention C162 (1986). (3) Asbestos used in 3,000+ products in India: pressure and non-pressure pipes; textiles; laminated products; brake linings; used in nuclear power plants, defence, thermal plants, petrochemicals, transportation and railways. (4) Estimated 30 daily asbestos deaths in India. (5) Asbestos fibre up to 700 times thinner than human hair; stays airborne for hours or days.</div></td>
+            </tr>
+            <tr data-kw="asbestos India 2007 founding 26 reports Canada immoral exports ban ILO India time bomb">
+              <td class="td-date">2007</td>
+              <td class="td-tag"><span class="tag">Founding (26 posts)</span></td>
+              <td class="td-title"><a href="https://www.asbestosfreeindia.org/2007/" target="_blank">2007: 26 Founding Reports — Canada's "Immoral" Exports; India's Asbestos Time Bomb; ILO Ban Resolution</a><div class="excerpt">BANI's first year of publishing: Queen's University Journal: "Canada's asbestos exports immoral" (Nov 2007); IBAS report "India's Asbestos Time Bomb"; BANI condemns India's "double speak" at Rotterdam Convention; Submission on asbestos at People's Tribunal on the World Bank Group (Sep 2007); MSNBC: "Asbestos poisoning at India shipyards"; Rediff: "Say no to white asbestos"; Dr. Nikolai Izmerov (Russia) defends chrysotile at Montreal conference; BANI documents asbestos use in government buildings ("A government under an asbestos roof" — IJOEM 2008).</div></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    </div><!-- end arch-list -->
+  </div><!-- end archive -->
+</main>
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+  <div class="sidebar-sticky">
+
+    <div class="card" id="about">
+      <h3>About BANI &amp; IAVA</h3>
+      <p class="about-txt">
+        <strong>Ban Asbestos Network of India (BANI)</strong> has worked since 2000 with trade unions, doctors, researchers, human rights, environmental, consumer and public health groups.<br><br>
+        <strong>India Asbestos Victims Association (IAVA)</strong> represents workers and community members affected by asbestos diseases.<br><br>
+        BANI–IAVA demand <strong>criminal liability</strong> for companies and <strong>medico-legal remedy</strong> for victims.<br><br>
+        <em>Editor: Dr. G. Krishna, Advocate</em>
+      </p>
+      <div class="stat-grid">
+        <div class="sbox"><span class="sbox-n">2000</span><span class="sbox-l">Active Since</span></div>
+        <div class="sbox"><span class="sbox-n">500+</span><span class="sbox-l">Reports</span></div>
+        <div class="sbox"><span class="sbox-n">72+</span><span class="sbox-l">Countries Banned</span></div>
+        <div class="sbox"><span class="sbox-n">25yr</span><span class="sbox-l">Campaign</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Jump to Year</h3>
+      <div class="yr-nav">
+        <a href="#y2026" onclick="openY('y2026')">2026</a>
+        <a href="#y2025" onclick="openY('y2025')">2025</a>
+        <a href="#y2024" onclick="openY('y2024')">2024</a>
+        <a href="#y2023" onclick="openY('y2023')">2023</a>
+        <a href="#y2022" onclick="openY('y2022')">2022</a>
+        <a href="#y2021" onclick="openY('y2021')">2021</a>
+        <a href="#y2020" onclick="openY('y2020')">2020</a>
+        <a href="#y1719" onclick="openY('y1719')">2017–19</a>
+        <a href="#y1416" onclick="openY('y1416')">2014–16</a>
+        <a href="#y1113" onclick="openY('y1113')">2011–13</a>
+        <a href="#y0710" onclick="openY('y0710')">2007–10</a>
+      </div>
+    </div>
+
+    <div class="card" id="media">
+      <h3>Key Media Coverage</h3>
+      <ul class="links-list">
+        <li><a href="https://www.etvbharat.com/en/!bharat/education-ministry-issues-ban-on-using-asbestos-in-kvs-and-jnv-enn25040304301" target="_blank">Education Ministry Bans Asbestos in KVS &amp; JNV Schools (2025)</a></li>
+        <li><a href="https://www.theweek.in/theweek/specials/2025/06/14/seventy-two-countries-have-banned-asbestos-a-known-carcinogen-india-is-not-one-of-them.html" target="_blank">72 Countries Banned Asbestos — India Not One — The Week (2025)</a></li>
+        <li><a href="https://www.theguardian.com/global-development/2022/dec/19/we-are-all-exposed-to-it-the-human-face-of-indias-asbestos-timebomb" target="_blank">India's Asbestos Time Bomb — The Guardian (2022)</a></li>
+        <li><a href="https://www.aljazeera.com/news/2022/12/12/why-does-india-continue-trading-asbestos" target="_blank">Why Does India Still Trade Asbestos? — Al Jazeera (2022)</a></li>
+        <li><a href="https://www.livelaw.in/calcutta-high-courts-order-paves-way-asbestos-free-west-bengal-india/" target="_blank">Calcutta HC Paves Way for Asbestos-Free India — LiveLaw</a></li>
+        <li><a href="https://india.mongabay.com/2022/04/the-ghost-of-asbestos-mining-continues-to-haunt-this-tribal-village-in-jharkhand/" target="_blank">Ghost of Asbestos Mining in Jharkhand — Mongabay</a></li>
+        <li><a href="https://nhrc.nic.in/assets/uploads/training_projects/NHRC_PIC_Pradeep%20Narayanan_Report%202020-21_Printed%20Aug%202021.pdf" target="_blank">NHRC Annual Report Cites BANI &amp; WHO (2020–21)</a></li>
+        <li><a href="https://www.asianage.com/india/bihar-revokes-clearance-asbestos-factories-026" target="_blank">Bihar Revokes Asbestos Factory Clearances — Asian Age</a></li>
+      </ul>
+    </div>
+
+    <div class="card" id="resources">
+      <h3>Key Documents</h3>
+      <ul class="links-list">
+        <li><a href="http://164.100.47.4/NewBios_search/Bill_texts_pre.aspx?Bill_ID=2545&House=Rajya%20Sabha" target="_blank">White Asbestos (Ban on Use &amp; Import) Bill, 2009</a></li>
+        <li><a href="https://api.sci.gov.in/jonew/judis/10927.pdf" target="_blank">Supreme Court — Consumer Education &amp; Research Centre (1995)</a></li>
+        <li><a href="http://www.inchem.org/documents/ehc/ehc/ehc203.htm" target="_blank">WHO EHC 203 — Chrysotile Asbestos</a></li>
+        <li><a href="https://www.who.int/news-room/fact-sheets/detail/asbestos" target="_blank">WHO Asbestos Fact Sheet (2024)</a></li>
+        <li><a href="http://www.cpcb.nic.in/upload/NewItems/NewItem_135_Human-Health.pdf" target="_blank">CPCB Human Health Risk Assessment in Asbestos Industries</a></li>
+        <li><a href="https://www.adb.org/sites/default/files/publication/783636/good-practice-management-control-asbestos.pdf" target="_blank">ADB Asbestos Management Guidance (2022)</a></li>
+        <li><a href="https://annalsofglobalhealth.org/articles/4624/files/67909e12a0727.pdf" target="_blank">Jharkhand Soil Contamination Study (2025)</a></li>
+        <li><a href="http://www.ilo.org/ilolex/cgi-lex/convde.pl?C162" target="_blank">ILO Asbestos Convention C162 (1986)</a></li>
+      </ul>
+    </div>
+
+    <div class="card" id="links">
+      <h3>International Networks</h3>
+      <ul class="links-list">
+        <li><a href="http://ibasecretariat.org/" target="_blank">Int'l Ban Asbestos Secretariat (IBAS)</a></li>
+        <li><a href="http://www.bwint.org/" target="_blank">Building &amp; Wood Workers' Int'l (BWI)</a></li>
+        <li><a href="http://www.iarc.fr/" target="_blank">Int'l Agency for Research on Cancer (IARC)</a></li>
+        <li><a href="http://www.hazards.org/" target="_blank">Hazards — Global Occupational Health</a></li>
+        <li><a href="http://www.bacanada.org/main.html" target="_blank">Ban Asbestos Canada (BAC)</a></li>
+        <li><a href="http://www.pic.int/" target="_blank">Rotterdam Convention Secretariat</a></li>
+        <li><a href="https://www.collegiumramazzini.org/" target="_blank">Collegium Ramazzini</a></li>
+      </ul>
+    </div>
+
+  </div>
+</aside>
+</div>
+
+<footer>
+  <strong>Ban Asbestos Network of India (BANI)</strong> &amp; India Asbestos Victims Association (IAVA)<br>
+  Campaign journal of the Asbestos Free India Campaign · Working since 2000<br>
+  Editor: Dr. G. Krishna, Advocate · <a href="https://www.asbestosfreeindia.org" target="_blank">asbestosfreeindia.org</a><br>
+  <em>BANI–IAVA demand criminal liability for companies and medico-legal remedy for victims.</em>
+</footer>
+
+<script>
+function toggleYr(id){document.getElementById(id).classList.toggle('closed')}
+
+function openY(id){
+  const el=document.getElementById(id);
+  if(el){el.classList.remove('closed');setTimeout(()=>el.scrollIntoView({behavior:'smooth',block:'start'}),60)}
+  return false;
+}
+
+function toggleNav(){document.getElementById('navLinks').classList.toggle('open')}
+
+document.querySelectorAll('#navLinks a').forEach(a=>a.addEventListener('click',()=>{document.getElementById('navLinks').classList.remove('open')}));
+
+function doSearch(q){
+  q=q.toLowerCase().trim();
+  if(!q){document.querySelectorAll('.post-index tbody tr').forEach(r=>r.style.display='');return}
+  document.querySelectorAll('.year-block').forEach(b=>b.classList.remove('closed'));
+  document.querySelectorAll('.post-index tbody tr').forEach(r=>{
+    const t=(r.dataset.kw||'')+' '+(r.textContent||'').toLowerCase();
+    r.style.display=t.includes(q)?'':'none';
+  });
+}
+
+document.getElementById('srch').addEventListener('keydown',e=>{if(e.key==='Enter')doSearch(e.target.value)});
+
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      document.querySelectorAll('nav a').forEach(a=>a.classList.remove('active'));
+      const lnk=document.querySelector(`nav a[href="#${e.target.id}"]`);
+      if(lnk)lnk.classList.add('active');
+    }
+  });
+},{threshold:0.2});
+['latest','archive','about','resources','media','links'].forEach(id=>{const el=document.getElementById(id);if(el)obs.observe(el)});
+</script>
+</body>
+</html>

@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ToxicsWatch — Journal of Earth, Science, Economy & Justice</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=IBM+Plex+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;1,8..60,300&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --ink: #0d0d0d;
+    --paper: #f5f0e8;
+    --cream: #ede8d8;
+    --accent: #c0392b;
+    --accent2: #2c6e49;
+    --muted: #7a7060;
+    --border: #c8c0aa;
+    --highlight: #f7e76a;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Source Serif 4', Georgia, serif;
+    font-size: 17px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* Grain overlay */
+  body::before {
+    content: '';
+    position: fixed; inset: 0; z-index: 9999;
+    pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    opacity: 0.35;
+  }
+
+  /* ── MASTHEAD ── */
+  .masthead {
+    background: var(--ink);
+    color: var(--paper);
+    border-bottom: 3px solid var(--accent);
+    position: sticky; top: 0; z-index: 100;
+  }
+
+  .masthead-inner {
+    max-width: 1280px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 2rem;
+    height: 60px;
+  }
+
+  .logo-text {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--paper);
+    text-decoration: none;
+    opacity: 0.9;
+  }
+
+  .masthead-nav {
+    display: flex; gap: 0; list-style: none;
+  }
+
+  .masthead-nav a {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--paper);
+    text-decoration: none;
+    padding: 0 1rem;
+    height: 60px;
+    display: flex; align-items: center;
+    opacity: 0.75;
+    transition: opacity 0.2s, background 0.2s;
+    border-left: 1px solid rgba(255,255,255,0.08);
+  }
+
+  .masthead-nav a:hover { opacity: 1; background: rgba(255,255,255,0.06); }
+
+  .masthead-nav .active { opacity: 1; color: var(--highlight); }
+
+  /* ── HERO MASTHEAD ── */
+  .hero-band {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 4rem 2rem 3rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-band::after {
+    content: 'JESEJ';
+    position: absolute; right: -1rem; bottom: -3rem;
+    font-family: 'Playfair Display', serif;
+    font-size: 14rem;
+    font-weight: 900;
+    color: rgba(255,255,255,0.03);
+    letter-spacing: -0.05em;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .hero-inner {
+    max-width: 1280px; margin: 0 auto;
+    display: grid; grid-template-columns: 1fr 2px 1fr;
+    gap: 3rem; align-items: start;
+  }
+
+  .hero-divider {
+    background: rgba(255,255,255,0.15);
+    align-self: stretch;
+  }
+
+  .journal-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 6vw, 5.5rem);
+    font-weight: 900;
+    line-height: 0.92;
+    letter-spacing: -0.02em;
+    color: var(--paper);
+  }
+
+  .journal-title span {
+    color: var(--accent);
+  }
+
+  .journal-subtitle {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(245,240,232,0.5);
+    margin-top: 1.5rem;
+  }
+
+  .journal-about {
+    font-size: 1rem;
+    line-height: 1.75;
+    color: rgba(245,240,232,0.75);
+    padding-top: 0.5rem;
+  }
+
+  .journal-about strong {
+    color: var(--paper);
+    font-weight: 400;
+  }
+
+  .hero-meta {
+    display: flex; gap: 1.5rem; margin-top: 2rem;
+    flex-wrap: wrap;
+  }
+
+  .meta-pill {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 0.35rem 0.75rem;
+    border: 1px solid rgba(255,255,255,0.2);
+    color: rgba(245,240,232,0.6);
+  }
+
+  /* ── DATE BAR ── */
+  .date-bar {
+    background: var(--accent);
+    color: white;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    text-align: center;
+    padding: 0.5rem;
+  }
+
+  /* ── ISSUE NAVIGATION ── */
+  .issue-nav {
+    background: var(--cream);
+    border-bottom: 2px solid var(--ink);
+  }
+
+  .issue-nav-inner {
+    max-width: 1280px; margin: 0 auto;
+    padding: 0 2rem;
+    display: flex; gap: 0; overflow-x: auto;
+  }
+
+  .issue-nav a {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink);
+    text-decoration: none;
+    padding: 0.9rem 1.2rem;
+    white-space: nowrap;
+    border-right: 1px solid var(--border);
+    opacity: 0.7;
+    transition: opacity 0.2s, background 0.2s;
+  }
+
+  .issue-nav a:first-child { border-left: 1px solid var(--border); }
+  .issue-nav a:hover { opacity: 1; background: white; }
+
+  /* ── MAIN GRID ── */
+  .main-grid {
+    max-width: 1280px; margin: 0 auto;
+    padding: 3rem 2rem;
+    display: grid;
+    grid-template-columns: 1fr 280px;
+    gap: 3rem;
+  }
+
+  /* ── FEATURE LABEL ── */
+  .section-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--accent);
+    border-top: 2px solid var(--accent);
+    padding-top: 0.5rem;
+    margin-bottom: 1.5rem;
+    display: block;
+  }
+
+  /* ── LEAD ARTICLE ── */
+  .lead-article {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    padding-bottom: 3rem;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 3rem;
+  }
+
+  .lead-image {
+    background: var(--ink);
+    aspect-ratio: 4/3;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .lead-image img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    opacity: 0.85;
+    transition: opacity 0.4s, transform 0.6s;
+  }
+
+  .lead-image:hover img { opacity: 1; transform: scale(1.03); }
+
+  .lead-content { display: flex; flex-direction: column; justify-content: center; }
+
+  .article-category {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.75rem;
+  }
+
+  .lead-headline {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.6rem, 3vw, 2.4rem);
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+    text-decoration: none;
+    display: block;
+    transition: color 0.2s;
+  }
+
+  .lead-headline:hover { color: var(--accent); }
+
+  .lead-deck {
+    font-size: 1rem;
+    color: var(--muted);
+    margin-top: 1rem;
+    font-style: italic;
+    line-height: 1.6;
+  }
+
+  .article-meta {
+    margin-top: 1.5rem;
+    display: flex; align-items: center; gap: 1rem;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .article-meta::before {
+    content: '';
+    width: 2rem; height: 1px;
+    background: var(--border);
+  }
+
+  /* ── ARTICLE CARDS GRID ── */
+  .articles-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    border-top: 1px solid var(--border);
+  }
+
+  .article-card {
+    padding: 1.5rem 1.5rem 1.5rem 0;
+    border-right: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .article-card:nth-child(3n) {
+    border-right: none;
+    padding-right: 0;
+  }
+
+  .article-card:nth-child(3n+1) {
+    padding-left: 0;
+  }
+
+  .article-card:last-child,
+  .article-card:nth-last-child(2),
+  .article-card:nth-last-child(3) {
+    border-bottom: none;
+  }
+
+  .card-headline {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    line-height: 1.3;
+    color: var(--ink);
+    text-decoration: none;
+    display: block;
+    margin-bottom: 0.5rem;
+    transition: color 0.2s;
+  }
+
+  .card-headline:hover { color: var(--accent); }
+
+  .card-excerpt {
+    font-size: 0.88rem;
+    color: var(--muted);
+    line-height: 1.6;
+    display: -webkit-box;
+    -webkit-line-clamp: 4;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  /* ── TWO COLUMN ARTICLE ── */
+  .two-col-article {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2.5rem;
+    padding: 2.5rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .two-col-article:last-child { border-bottom: none; }
+
+  .article-body {
+    font-size: 0.95rem;
+    color: var(--muted);
+    line-height: 1.75;
+  }
+
+  /* ── SIDEBAR ── */
+  .sidebar { }
+
+  .sidebar-widget {
+    margin-bottom: 2.5rem;
+    padding-bottom: 2.5rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .sidebar-widget:last-child {
+    border-bottom: none;
+  }
+
+  /* Campaigns */
+  .campaign-list { list-style: none; }
+
+  .campaign-list li {
+    padding: 0.6rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .campaign-list li:last-child { border-bottom: none; }
+
+  .campaign-list a {
+    font-size: 0.85rem;
+    color: var(--ink);
+    text-decoration: none;
+    display: flex; align-items: center; gap: 0.5rem;
+    transition: color 0.2s;
+  }
+
+  .campaign-list a::before {
+    content: '→';
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--accent2);
+    flex-shrink: 0;
+  }
+
+  .campaign-list a:hover { color: var(--accent); }
+
+  /* Tags */
+  .tag-cloud { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+
+  .tag {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.58rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.3rem 0.6rem;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    text-decoration: none;
+    transition: all 0.2s;
+    cursor: pointer;
+  }
+
+  .tag:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: rgba(192,57,43,0.05);
+  }
+
+  /* About widget */
+  .about-box {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 1.5rem;
+  }
+
+  .about-box p {
+    font-size: 0.85rem;
+    line-height: 1.7;
+    color: rgba(245,240,232,0.75);
+  }
+
+  .about-box strong {
+    color: var(--highlight);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 0.75rem;
+  }
+
+  /* ── PULL QUOTE ── */
+  .pull-quote {
+    border-left: 4px solid var(--accent);
+    padding: 1rem 1.5rem;
+    margin: 1.5rem 0;
+    background: var(--cream);
+  }
+
+  .pull-quote p {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    font-style: italic;
+    line-height: 1.5;
+    color: var(--ink);
+  }
+
+  /* ── BANNER ── */
+  .info-banner {
+    background: var(--accent2);
+    color: white;
+    padding: 2rem;
+    margin: 3rem 0 0;
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    flex-wrap: wrap;
+  }
+
+  .banner-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    opacity: 0.7;
+    white-space: nowrap;
+  }
+
+  .banner-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-style: italic;
+    line-height: 1.4;
+    flex: 1;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 3rem 2rem 2rem;
+  }
+
+  .footer-inner {
+    max-width: 1280px; margin: 0 auto;
+    display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 3rem;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    margin-bottom: 1.5rem;
+  }
+
+  .footer-brand .brand-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    font-weight: 900;
+    color: var(--paper);
+    display: block;
+    margin-bottom: 0.5rem;
+  }
+
+  .footer-brand p {
+    font-size: 0.85rem;
+    color: rgba(245,240,232,0.5);
+    line-height: 1.7;
+  }
+
+  .footer-col h4 {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(245,240,232,0.4);
+    margin-bottom: 1rem;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    padding-bottom: 0.5rem;
+  }
+
+  .footer-col ul { list-style: none; }
+
+  .footer-col li { margin-bottom: 0.4rem; }
+
+  .footer-col a {
+    font-size: 0.82rem;
+    color: rgba(245,240,232,0.6);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .footer-col a:hover { color: var(--paper); }
+
+  .footer-bottom {
+    max-width: 1280px; margin: 0 auto;
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 1rem;
+  }
+
+  .footer-bottom p {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.1em;
+    color: rgba(245,240,232,0.3);
+  }
+
+  /* ── READ MORE LINK ── */
+  .read-more {
+    display: inline-flex; align-items: center; gap: 0.4rem;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent);
+    text-decoration: none;
+    margin-top: 1rem;
+    transition: gap 0.2s;
+  }
+
+  .read-more:hover { gap: 0.7rem; }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-inner > * {
+    animation: fadeUp 0.7s ease both;
+  }
+
+  .hero-inner > *:nth-child(1) { animation-delay: 0.05s; }
+  .hero-inner > *:nth-child(2) { animation-delay: 0.15s; }
+  .hero-inner > *:nth-child(3) { animation-delay: 0.2s; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    .hero-inner { grid-template-columns: 1fr; }
+    .hero-divider { display: none; }
+    .main-grid { grid-template-columns: 1fr; }
+    .lead-article { grid-template-columns: 1fr; }
+    .articles-grid { grid-template-columns: 1fr 1fr; }
+    .footer-inner { grid-template-columns: 1fr 1fr; }
+    .two-col-article { grid-template-columns: 1fr; }
+  }
+
+  @media (max-width: 600px) {
+    .masthead-nav { display: none; }
+    .articles-grid { grid-template-columns: 1fr; }
+    .footer-inner { grid-template-columns: 1fr; }
+    .hero-band { padding: 2.5rem 1.25rem 2rem; }
+    .main-grid { padding: 2rem 1.25rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- STICKY NAV -->
+<header class="masthead">
+  <div class="masthead-inner">
+    <a href="#" class="logo-text">ToxicsWatch</a>
+    <nav>
+      <ul class="masthead-nav">
+        <li><a href="#" class="active">Home</a></li>
+        <li><a href="#">About</a></li>
+        <li><a href="#">Issues</a></li>
+        <li><a href="#">Campaigns</a></li>
+        <li><a href="#">Statements</a></li>
+        <li><a href="#">Documents</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<!-- DATE BAR -->
+<div class="date-bar">Sunday, April 19, 2026 &nbsp;·&nbsp; Journal of Earth, Science, Economy &amp; Justice</div>
+
+<!-- HERO MASTHEAD -->
+<section class="hero-band">
+  <div class="hero-inner">
+    <div>
+      <h1 class="journal-title">Toxics<span>Watch</span></h1>
+      <p class="journal-subtitle">JESEJ — Est. East India Research Council</p>
+    </div>
+    <div class="hero-divider"></div>
+    <div>
+      <p class="journal-about">
+        <strong>Journal of Earth, Science, Economy and Justice</strong> — incorporating insights from sciences with implications for Earth and her economy. An initiative of the East India Research Council (EIRC), Centre for Economic History and Accountability (CEHA) and Jurists Association (JA).
+      </p>
+      <div class="hero-meta">
+        <span class="meta-pill">Corporate Crimes</span>
+        <span class="meta-pill">Environmental Health</span>
+        <span class="meta-pill">Nuclear Policy</span>
+        <span class="meta-pill">Climate Justice</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ISSUE NAV -->
+<nav class="issue-nav">
+  <div class="issue-nav-inner">
+    <a href="#">Hazardous Industries</a>
+    <a href="#">Watersheds &amp; River Basins</a>
+    <a href="#">Corporate Crimes</a>
+    <a href="#">Financial Institutions</a>
+    <a href="#">Military Mining Industrial Complex</a>
+    <a href="#">Environmental &amp; Occupational Health</a>
+    <a href="#">Urban Crisis</a>
+    <a href="#">Laws &amp; Legislation</a>
+    <a href="#">Public Hearings</a>
+  </div>
+</nav>
+
+<!-- MAIN CONTENT -->
+<main>
+  <div class="main-grid">
+
+    <!-- LEFT: ARTICLES -->
+    <div>
+      <span class="section-label">Featured Articles</span>
+
+      <!-- LEAD ARTICLE -->
+      <article class="lead-article">
+        <div class="lead-image">
+          <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjqKDS08t4Hp1aseUdwVWslDqZHiyyzJ82xHTGtzHjtjbArTKDRu_e-6NwNynGHhKlrP3pLi_X9DTgss7OTIpHFXjdtmkIMXJl9VP06gmIeQbL2_Qfyyxl2-T7SOQjNXExYCXfMaX-5RVErx0nw58s_rJtCI_kpTpiG7kIMJFr2I1WYgtOd5o7J/s1224/1000022773.jpg" alt="Nuclear Reactor Policy Brief" loading="lazy">
+        </div>
+        <div class="lead-content">
+          <span class="article-category">Nuclear Policy · April 7, 2026</span>
+          <a class="lead-headline" href="https://www.toxicswatch.org/2026/04/policy-brief-makes-case-for-un-treaty.html" target="_blank">
+            Policy Brief Makes Case for UN Treaty on Prohibition of Nuclear Reactors After Entry Into Force of the Nuclear Weapons Ban Treaty
+          </a>
+          <p class="lead-deck">
+            Amid ongoing war and an imminent assault on nuclear reactors, the policy brief focuses on water security in the Himalayan nuclear ecosystem — and whether the time has come to prohibit nuclear reactors under international law.
+          </p>
+          <div class="article-meta">
+            mediavigil &nbsp;·&nbsp; 2025 &nbsp;·&nbsp; SHANTI Act &nbsp;·&nbsp; UN Treaty
+          </div>
+          <a class="read-more" href="https://www.toxicswatch.org/2026/04/policy-brief-makes-case-for-un-treaty.html" target="_blank">Read full article →</a>
+        </div>
+      </article>
+
+      <!-- PULL QUOTE -->
+      <div class="pull-quote">
+        <p>"The water footprint of 12,241 nuclear weapons, 2,000 nuclear tests and 495 nuclear reactors assumes significance for ensuring comprehensive water security in the Himalayan region."</p>
+      </div>
+
+      <!-- SECONDARY ARTICLES GRID -->
+      <div class="articles-grid" style="margin-top: 2rem;">
+
+        <article class="article-card">
+          <span class="article-category">Trade Law · Feb 21, 2026</span>
+          <a class="card-headline" href="https://www.toxicswatch.org/2026/02/us-supreme-court-judgment-on-tariffs.html" target="_blank">
+            US Supreme Court Rules IEEPA Does Not Authorize Presidential Tariffs
+          </a>
+          <p class="card-excerpt">In Learning Resources Inc. vs. Trump (2026), Chief Justice Roberts' majority struck down all tariffs imposed under the emergency economic law, returning over $160 billion in illegally collected tariffs.</p>
+          <a class="read-more" href="https://www.toxicswatch.org/2026/02/us-supreme-court-judgment-on-tariffs.html" target="_blank">Read →</a>
+        </article>
+
+        <article class="article-card">
+          <span class="article-category">Trade &amp; Economy · Feb 14, 2026</span>
+          <a class="card-headline" href="https://www.toxicswatch.org/2026/02/what-is-historic-about-india-usa-trade.html" target="_blank">
+            What Is Historic About the India–USA Trade Agreement?
+          </a>
+          <p class="card-excerpt">President Trump and PM Modi announced a framework interim agreement targeting $500 billion in bilateral trade by 2030, alongside India halting Russian oil purchases and a reciprocal tariff of 18%.</p>
+          <a class="read-more" href="https://www.toxicswatch.org/2026/02/what-is-historic-about-india-usa-trade.html" target="_blank">Read →</a>
+        </article>
+
+        <article class="article-card">
+          <span class="article-category">Nuclear Law · Dec 22, 2025</span>
+          <a class="card-headline" href="https://www.toxicswatch.org/2025/12/atomic-energy-act-1962-civil-liability.html" target="_blank">
+            Atomic Energy Act 1962 and Civil Liability for Nuclear Damage Act 2010 Repealed by SHANTI Act
+          </a>
+          <p class="card-excerpt">The Sustainable Harnessing and Advancement of Nuclear Energy for Transforming India Act, 2025 (91 sections, 3 schedules) replaces foundational nuclear legislation, raising accountability questions.</p>
+          <a class="read-more" href="https://www.toxicswatch.org/2025/12/atomic-energy-act-1962-civil-liability.html" target="_blank">Read →</a>
+        </article>
+
+      </div>
+
+      <!-- TWO-COL ARTICLES -->
+      <div style="margin-top: 3rem;">
+        <span class="section-label">Recent Dispatches</span>
+
+        <article class="two-col-article">
+          <div>
+            <span class="article-category">Academic · Nov 7, 2025</span>
+            <a class="card-headline" style="font-size: 1.25rem;" href="https://www.toxicswatch.org/2025/11/my-phd-is-zohran-mamdanis-sibling-mohan.html" target="_blank">
+              "My Ph.D is Zohran Mamdani's Sibling": Mohan Rao on Mahmood Mamdani's Myth of Population Control
+            </a>
+            <p class="article-body" style="margin-top: 0.75rem;">
+              Prof. Mohan Rao reflects on how Mahmood Mamdani's demolition of the Khanna Study — and its fraudulent basis for India's family planning programme — shaped his own JNU dissertation on fertility among Karnataka's agrarian classes.
+            </p>
+            <a class="read-more" href="https://www.toxicswatch.org/2025/11/my-phd-is-zohran-mamdanis-sibling-mohan.html" target="_blank">Read full dispatch →</a>
+          </div>
+          <div>
+            <span class="article-category">Environmental Law · Aug 29, 2025</span>
+            <a class="card-headline" style="font-size: 1.25rem;" href="https://www.toxicswatch.org/2025/08/environment-ministry-is-yet-to-create.html" target="_blank">
+              Environment Ministry Yet to Create a National Inventory of Hazardous Chemicals Used in India
+            </a>
+            <p class="article-body" style="margin-top: 0.75rem;">
+              The Environment Protection (Management of Contaminated Sites) Rules, 2025 identifies 196 potential contaminated sites and 189 hazardous chemicals — but without a comprehensive national chemicals inventory, enforcement remains hollow.
+            </p>
+            <a class="read-more" href="https://www.toxicswatch.org/2025/08/environment-ministry-is-yet-to-create.html" target="_blank">Read full dispatch →</a>
+          </div>
+        </article>
+      </div>
+
+      <!-- INFO BANNER -->
+      <div class="info-banner">
+        <span class="banner-label">Ongoing Campaign</span>
+        <p class="banner-text">Ban Asbestos Network of India — working to include chrysotile asbestos in Annex III of the Rotterdam Convention since 2006.</p>
+        <a class="read-more" href="http://www.banasbestosindia.blogspot.com" target="_blank" style="color:white; border-color: rgba(255,255,255,0.4);">Learn More →</a>
+      </div>
+
+    </div>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+      <div class="sidebar-widget">
+        <div class="about-box">
+          <strong>About This Journal</strong>
+          <p>ToxicsWatch is an initiative of the East India Research Council (EIRC), Centre for Economic History and Accountability (CEHA) and Jurists Association (JA). It tracks corporate crimes, hazardous technologies and the food chain.</p>
+        </div>
+      </div>
+
+      <div class="sidebar-widget">
+        <span class="section-label">Active Campaigns</span>
+        <ul class="campaign-list">
+          <li><a href="http://groups.yahoo.com/group/WaterWatch/" target="_blank">Water Watch</a></li>
+          <li><a href="http://groups.yahoo.com/group/ohi/" target="_blank">Occupational Health India</a></li>
+          <li><a href="http://www.banasbestosindia.blogspot.com" target="_blank">Ban Asbestos Network of India</a></li>
+          <li><a href="http://www.imowatch.blogspot.com" target="_blank">Off the Beach — Ship Breaking</a></li>
+          <li><a href="#" target="_blank">Stop Hazardous Waste Trade</a></li>
+          <li><a href="#" target="_blank">Regulate Hazardous Technologies</a></li>
+          <li><a href="#" target="_blank">Ban the Bottled Water</a></li>
+          <li><a href="http://groups.google.com/group/carfree_network/" target="_blank">Promoting Car Free Culture</a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-widget">
+        <span class="section-label">Key Topics</span>
+        <div class="tag-cloud">
+          <a href="#" class="tag">Asbestos</a>
+          <a href="#" class="tag">Bhopal</a>
+          <a href="#" class="tag">Nuclear</a>
+          <a href="#" class="tag">Big Data</a>
+          <a href="#" class="tag">Corporate Crime</a>
+          <a href="#" class="tag">Aadhaar</a>
+          <a href="#" class="tag">Climate Justice</a>
+          <a href="#" class="tag">Basel Convention</a>
+          <a href="#" class="tag">Watersheds</a>
+          <a href="#" class="tag">Ecocide</a>
+          <a href="#" class="tag">Ship Breaking</a>
+          <a href="#" class="tag">COP 30</a>
+          <a href="#" class="tag">SHANTI Act</a>
+          <a href="#" class="tag">Rotterdam Convention</a>
+          <a href="#" class="tag">Hazardous Waste</a>
+        </div>
+      </div>
+
+      <div class="sidebar-widget">
+        <span class="section-label">Focus Issues</span>
+        <ul class="campaign-list">
+          <li><a href="#">Hazardous Industries</a></li>
+          <li><a href="#">Watersheds &amp; River Basins</a></li>
+          <li><a href="#">Corporate Crimes</a></li>
+          <li><a href="#">Financial Institutions</a></li>
+          <li><a href="#">Military Mining Industrial Complex</a></li>
+          <li><a href="#">Environmental &amp; Occupational Health</a></li>
+          <li><a href="#">Urban Crisis</a></li>
+          <li><a href="#">Laws &amp; Legislation</a></li>
+          <li><a href="#">Public Hearings</a></li>
+        </ul>
+      </div>
+
+    </aside>
+  </div>
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <span class="brand-name">ToxicsWatch</span>
+      <p>Journal of Earth, Science, Economy and Justice. Tracking corporate crimes, hazardous industries and environmental accountability since its founding by EIRC, CEHA and Jurists Association.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Issues</h4>
+      <ul>
+        <li><a href="#">Hazardous Industries</a></li>
+        <li><a href="#">Corporate Crimes</a></li>
+        <li><a href="#">Watersheds</a></li>
+        <li><a href="#">Financial Institutions</a></li>
+        <li><a href="#">Urban Crisis</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Campaigns</h4>
+      <ul>
+        <li><a href="#">Ban Asbestos</a></li>
+        <li><a href="#">Water Watch</a></li>
+        <li><a href="#">Off the Beach</a></li>
+        <li><a href="#">Car Free Culture</a></li>
+        <li><a href="#">Occupational Health</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Resources</h4>
+      <ul>
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Statements</a></li>
+        <li><a href="#">Documents</a></li>
+        <li><a href="http://www.toxicswatch.org/p/blog-page.html">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© ToxicsWatch — Journal of Earth, Science, Economy &amp; Justice</p>
+    <p>Securing the food chain from corporate crimes and pollution</p>
+  </div>
+</footer>
+
+</body>
+</html>
