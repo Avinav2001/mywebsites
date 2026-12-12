@@ -3,14 +3,26 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Advocate Dr. Gopal Krishna | Patna High Court</title>
-    
+    <title>Advocate Dr. Gopal Krishna | Legal Scholar &amp; Pan-India Practice</title>
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
 
     <style>
         /* 1. RESET & BASE STYLES */
+        :root {
+            --bg: #faf9f6;
+            --surface: #ffffff;
+            --ink: #161614;
+            --ink-soft: #3a3935;
+            --muted: #6c6a64;
+            --accent: #1b3b32;
+            --accent-soft: #ebf2ef;
+            --border: #e4e0d8;
+            --border-strong: #cfc9be;
+        }
+
         * {
             margin: 0;
             padding: 0;
@@ -18,10 +30,10 @@
         }
 
         body {
-            font-family: 'Inter', sans-serif;
-            background-color: #ffffff;
-            color: #1a1a1a;
-            line-height: 1.6;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg);
+            color: var(--ink);
+            line-height: 1.7;
             -webkit-font-smoothing: antialiased;
             display: flex;
             justify-content: center;
@@ -30,60 +42,119 @@
         /* 2. LAYOUT CONTAINER */
         .site-wrapper {
             width: 100%;
-            max-width: 660px;
-            padding: 40px 20px;
+            max-width: 720px;
+            padding: 56px 24px 72px;
             display: flex;
-            flex-direction: column; 
+            flex-direction: column;
             align-items: center;
         }
 
         /* 3. PORTRAIT SECTION */
         .sidebar {
             width: 100%;
-            margin-bottom: 40px;
+            margin-bottom: 44px;
+        }
+
+        .portrait-frame {
+            background: var(--surface);
+            padding: 10px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            box-shadow: 0 12px 32px rgba(22, 22, 20, 0.06);
         }
 
         .portrait {
             width: 100%;
             height: auto;
             display: block;
-            filter: grayscale(100%);
-            transition: filter 0.5s ease;
+            border-radius: 3px;
+            filter: grayscale(100%) contrast(1.03);
+            transition: filter 0.6s ease, transform 0.6s ease;
         }
 
-        .portrait:hover {
-            filter: grayscale(0%);
+        .portrait-frame:hover .portrait {
+            filter: grayscale(0%) contrast(1);
         }
 
-        /* 4. MAIN CONTENT */
+        /* 4. MAIN CONTENT & INTRO */
         .main-content {
             width: 100%;
         }
 
-        .name-heading {
-            font-size: 14px;
+        .eyebrow {
+            font-size: 11px;
             font-weight: 600;
             text-transform: uppercase;
-            letter-spacing: 2.5px;
-            margin-bottom: 25px;
-            color: #000;
+            letter-spacing: 2.6px;
+            color: var(--accent);
+            margin-bottom: 10px;
+        }
+
+        .name-heading {
+            font-family: 'Newsreader', Georgia, serif;
+            font-size: clamp(2rem, 5vw, 2.75rem);
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            line-height: 1.15;
+            margin-bottom: 22px;
+            color: var(--ink);
+        }
+
+        .bio-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-left: 3px solid var(--accent);
+            border-radius: 6px;
+            padding: 26px 28px;
+            margin-bottom: 22px;
+            box-shadow: 0 4px 18px rgba(0, 0, 0, 0.025);
         }
 
         .bio-intro {
-            font-size: 17px;
-            font-weight: 300;
-            margin-bottom: 40px;
-            color: #333;
+            font-family: 'Newsreader', Georgia, serif;
+            font-size: 1.18rem;
+            font-weight: 400;
+            line-height: 1.75;
+            color: var(--ink-soft);
+        }
+
+        .bio-intro + .bio-intro {
+            margin-top: 14px;
+        }
+
+        .bio-intro strong {
+            color: var(--ink);
+            font-weight: 600;
+        }
+
+        /* Credential Pills */
+        .credentials {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 44px;
+        }
+
+        .pill {
+            font-size: 12px;
+            font-weight: 500;
+            color: var(--accent);
+            background-color: var(--accent-soft);
+            border: 1px solid rgba(27, 59, 50, 0.14);
+            padding: 6px 13px;
+            border-radius: 999px;
+            letter-spacing: 0.2px;
         }
 
         /* 5. ACCORDION SYSTEM */
         .accordion-section {
-            border-top: 1px solid #e0e0e0;
+            border-top: 1px solid var(--border-strong);
             width: 100%;
         }
 
         .accordion-item {
-            border-bottom: 1px solid #e0e0e0;
+            border-bottom: 1px solid var(--border);
+            transition: background-color 0.25s ease;
         }
 
         .accordion-trigger {
@@ -93,24 +164,32 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 22px 0;
+            padding: 22px 6px;
             cursor: pointer;
             text-align: left;
             outline: none;
+            color: var(--ink);
+            transition: color 0.2s ease;
         }
 
-        .accordion-trigger span {
-            font-size: 13px;
+        .accordion-trigger:hover {
+            color: var(--accent);
+        }
+
+        .accordion-trigger span:first-child {
+            font-size: 12.5px;
             font-weight: 600;
             text-transform: uppercase;
-            letter-spacing: 2px;
+            letter-spacing: 2.2px;
         }
 
         .plus-minus {
-            font-size: 24px;
+            font-size: 22px;
             font-weight: 300;
-            color: #5d46e2;
+            color: var(--accent);
             font-family: monospace;
+            line-height: 1;
+            transition: transform 0.25s ease;
         }
 
         .accordion-content {
@@ -121,14 +200,18 @@
 
         /* 6. CONTENT INSIDE ACCORDION */
         .content-inner {
-            padding: 0 0 40px 0;
+            padding: 4px 6px 34px 6px;
         }
 
         .entry-block {
-            margin-bottom: 30px;
-            font-size: 16px;
-            font-weight: 300;
-            color: #444;
+            padding: 16px 18px;
+            margin-bottom: 14px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            font-size: 15px;
+            font-weight: 400;
+            color: var(--ink-soft);
         }
 
         .entry-block:last-child {
@@ -136,142 +219,203 @@
         }
 
         .entry-title {
-            font-weight: 500;
-            color: #111;
+            font-family: 'Newsreader', Georgia, serif;
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: var(--ink);
             display: block;
             margin-bottom: 4px;
+            line-height: 1.35;
         }
 
         .entry-meta {
-            font-size: 15px;
-            color: #666;
+            font-size: 13.5px;
+            color: var(--muted);
             display: block;
-            margin-bottom: 8px;
+            margin-bottom: 12px;
+        }
+
+        .link-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            font-size: 13px;
+        }
+
+        .link-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            color: var(--accent);
+            background: var(--accent-soft);
+            padding: 5px 12px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 500;
+            border: 1px solid transparent;
+            transition: all 0.2s ease;
+        }
+
+        .link-btn:hover {
+            background: var(--accent);
+            color: #ffffff;
         }
 
         /* 7. FORM STYLING */
         .contact-form {
             display: flex;
             flex-direction: column;
-            gap: 15px;
+            gap: 14px;
+            background: var(--surface);
+            padding: 22px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
         }
 
-        .contact-form input, .contact-form textarea {
+        .contact-form input,
+        .contact-form textarea {
             width: 100%;
-            padding: 12px;
-            border: 1px solid #e0e0e0;
+            padding: 13px 14px;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 4px;
             font-family: 'Inter', sans-serif;
             font-size: 14px;
+            color: var(--ink);
             outline: none;
-            transition: border-color 0.3s;
+            transition: border-color 0.25s, background-color 0.25s;
         }
 
-        .contact-form input:focus, .contact-form textarea:focus {
-            border-color: #5d46e2;
+        .contact-form input:focus,
+        .contact-form textarea:focus {
+            border-color: var(--accent);
+            background: var(--surface);
         }
 
         .submit-btn {
-            background-color: #000;
-            color: #fff;
+            background-color: var(--accent);
+            color: #ffffff;
             padding: 15px;
             border: none;
+            border-radius: 4px;
             text-transform: uppercase;
             letter-spacing: 2px;
             font-size: 12px;
             font-weight: 600;
             cursor: pointer;
-            transition: background-color 0.3s;
-            margin-top: 10px;
+            transition: opacity 0.25s, transform 0.15s;
+            margin-top: 4px;
         }
 
         .submit-btn:hover {
-            background-color: #5d46e2;
+            opacity: 0.9;
+        }
+
+        .submit-btn:active {
+            transform: scale(0.99);
         }
 
         /* 8. FOOTER */
         .footer {
-            margin-top: 60px;
-            padding-bottom: 40px;
+            margin-top: 56px;
+            padding-top: 24px;
+            border-top: 1px solid var(--border);
             font-size: 11px;
-            color: #999;
+            color: var(--muted);
             text-align: center;
-            letter-spacing: 1px;
+            letter-spacing: 1.4px;
             text-transform: uppercase;
-        }
-
-        .link-bar {
-            font-size: 14px;
-            color: #888;
-        }
-
-        a {
-            color: #0066cc;
-            text-decoration: none;
-            border-bottom: 1px solid transparent;
-        }
-
-        a:hover {
-            border-bottom: 1px solid #0066cc;
         }
 
         /* 9. RESPONSIVENESS */
         @media (max-width: 660px) {
-            .site-wrapper { padding: 20px 15px; }
-            .bio-intro { font-size: 16px; }
+            .site-wrapper {
+                padding: 28px 16px 48px;
+            }
+            .bio-card {
+                padding: 20px 18px;
+            }
+            .bio-intro {
+                font-size: 1.06rem;
+            }
+            .accordion-trigger {
+                padding: 18px 2px;
+            }
         }
     </style>
 </head>
 <body>
 
     <div class="site-wrapper">
-        
+
         <aside class="sidebar">
-            <img src="Advocate_GK.png" alt="Advocate Dr. Gopal Krishna" class="portrait">
+            <div class="portrait-frame">
+                <img src="Advocate_GK.png" alt="Advocate Dr. Gopal Krishna" class="portrait">
+            </div>
         </aside>
 
         <main class="main-content">
+            <div class="eyebrow">Advocate &middot; Pan-India Legal Practice &middot; Legal Scholar</div>
             <h1 class="name-heading">Dr. Gopal Krishna</h1>
-            
-            <p class="bio-intro">
-                I am an Advocate practicing at the <strong>Patna High Court</strong>. 
-                I specialize in Constitutional Law, Criminal Defense, and Civil Litigation across the state of Bihar.
-            </p>
+
+            <section class="bio-card">
+                <p class="bio-intro">
+                    I am an Advocate with a <strong>pan-India legal practice</strong>, specializing in
+                    Constitutional Law, Environmental &amp; Public Health Jurisprudence, Criminal Defense,
+                    and Civil Litigation across courts and tribunals in India.
+                </p>
+                <p class="bio-intro">
+                    A <strong>Postdoctoral Scholar from Humboldt University of Berlin, Germany</strong>, and a
+                    legal scholar whose work has been featured in <strong><em>LiveLaw</em></strong> and
+                    <strong><em>The Leaflet</em></strong>, I have also appeared before the
+                    <strong>Parliamentary Committee on Public Health and Environmental Protection</strong>,
+                    contributing expert legal analysis on regulatory safeguards and public interest.
+                </p>
+            </section>
+
+            <div class="credentials">
+                <span class="pill">Pan-India Legal Practice</span>
+                <span class="pill">Postdoctoral Scholar, Humboldt University of Berlin</span>
+                <span class="pill">Featured in LiveLaw &amp; The Leaflet</span>
+                <span class="pill">Parliamentary Committee on Public Health &amp; Environment</span>
+            </div>
 
             <div class="accordion-section">
-                
+
                 <div class="accordion-item">
-                    <button class="accordion-trigger" onclick="toggleBtn(this)">
+                    <button class="accordion-trigger" onclick="toggleBtn(this)" aria-expanded="false">
                         <span>LEGAL PRACTICE</span>
                         <span class="plus-minus">+</span>
                     </button>
                     <div class="accordion-content">
                         <div class="content-inner">
                             <div class="entry-block">
-                                <p>Specializing in Writ Jurisdiction (Article 226/227), Service matters, and Criminal Appeals. Regularly appearing before the Hon'ble High Court of Judicature at Patna.</p>
+                                <p>Specializing in Writ Jurisdiction (Article 226/227), Constitutional and Environmental Litigation, Service matters, and Criminal Appeals. Regularly appearing before High Courts, Tribunals, and judicial forums across India.</p>
                             </div>
                         </div>
                     </div>
                 </div>
 
                 <div class="accordion-item">
-                    <button class="accordion-trigger" onclick="toggleBtn(this)">
+                    <button class="accordion-trigger" onclick="toggleBtn(this)" aria-expanded="false">
                         <span>PUBLICATIONS</span>
                         <span class="plus-minus">+</span>
                     </button>
                     <div class="accordion-content">
                         <div class="content-inner">
                             <div class="entry-block">
-                                <span class="entry-title">Constitutional Validity of Prohibition Laws in Bihar</span>
+                                <span class="entry-title">Constitutional Validity of Prohibition Laws</span>
                                 <span class="entry-meta">Published in the [Journal Name], Vol. 45, 2024.</span>
                                 <div class="link-bar">
-                                    [<a href="#">Read Paper</a>] [<a href="#">Download PDF</a>]
+                                    <a class="link-btn" href="#">Read Paper &rarr;</a>
+                                    <a class="link-btn" href="#">Download PDF &rarr;</a>
                                 </div>
                             </div>
                             <div class="entry-block">
                                 <span class="entry-title">A Practical Guide to Criminal Trials in Subordinate Courts</span>
                                 <span class="entry-meta">Self-published legal commentary, 2023.</span>
                                 <div class="link-bar">
-                                    [<a href="#">Abstract</a>]
+                                    <a class="link-btn" href="#">Abstract &rarr;</a>
                                 </div>
                             </div>
                         </div>
@@ -279,7 +423,7 @@
                 </div>
 
                 <div class="accordion-item">
-                    <button class="accordion-trigger" onclick="toggleBtn(this)">
+                    <button class="accordion-trigger" onclick="toggleBtn(this)" aria-expanded="false">
                         <span>MEDIA</span>
                         <span class="plus-minus">+</span>
                     </button>
@@ -289,14 +433,14 @@
                                 <span class="entry-title">Gopal Krishna, Toxics Watch Alliance, Delhi</span>
                                 <span class="entry-meta">Centre for Science and Environment, CSE at New Delhi, Feb 2012.</span>
                                 <div class="link-bar">
-                                    [<a href="https://youtu.be/fEsmh9F2iHY?si=ARND_N4FHP2xxr-R">Watch Video</a>] 
+                                    <a class="link-btn" href="https://youtu.be/fEsmh9F2iHY?si=ARND_N4FHP2xxr-R" target="_blank" rel="noopener noreferrer">Watch Video &rarr;</a>
                                 </div>
                             </div>
                             <div class="entry-block">
                                 <span class="entry-title">Activist Gopal Krishna exposes India's doublespeak in environment protection</span>
-                                <span class="entry-meta">Featured in The LiveLaw, August 2016.</span>
+                                <span class="entry-meta">Featured in LiveLaw, August 2016.</span>
                                 <div class="link-bar">
-                                    [<a href="https://www.livelaw.in/activist-gopal-krishna-exposes-indias-double-standards-environment-protection">News Article</a>]
+                                    <a class="link-btn" href="https://www.livelaw.in/activist-gopal-krishna-exposes-indias-double-standards-environment-protection" target="_blank" rel="noopener noreferrer">Read Article &rarr;</a>
                                 </div>
                             </div>
                         </div>
@@ -304,49 +448,49 @@
                 </div>
 
                 <div class="accordion-item">
-                    <button class="accordion-trigger" onclick="toggleBtn(this)">
+                    <button class="accordion-trigger" onclick="toggleBtn(this)" aria-expanded="false">
                         <span>CONTACT US</span>
                         <span class="plus-minus">+</span>
                     </button>
                     <div class="accordion-content">
                         <div class="content-inner">
                             <form class="contact-form" id="legalForm">
-                                <input type="text" id="userName" placeholder="NAME" required>
-                                <input type="tel" id="userMobile" placeholder="MOBILE NO." required>
-                                <input type="email" id="userEmail" placeholder="EMAIL ID" required>
-                                <textarea id="userMatter" rows="4" placeholder="DESCRIBE YOUR MATTER" required></textarea>
-                                <button type="button" class="submit-btn" onclick="sendMail()">Send Details</button>
+                                <input type="text" id="userName" placeholder="Full Name" required>
+                                <input type="tel" id="userMobile" placeholder="Mobile Number" required>
+                                <input type="email" id="userEmail" placeholder="Email Address" required>
+                                <textarea id="userMatter" rows="4" placeholder="Briefly describe your legal matter..." required></textarea>
+                                <button type="button" class="submit-btn" onclick="sendMail()">Send Inquiry</button>
                             </form>
                         </div>
                     </div>
                 </div>
 
                 <div class="accordion-item">
-                    <button class="accordion-trigger" onclick="toggleBtn(this)">
-                        <span>DIGITAL ARCHIVES & INITIATIVES</span>
+                    <button class="accordion-trigger" onclick="toggleBtn(this)" aria-expanded="false">
+                        <span>DIGITAL ARCHIVES &amp; INITIATIVES</span>
                         <span class="plus-minus">+</span>
                     </button>
                     <div class="accordion-content">
                         <div class="content-inner">
                             <div class="entry-block">
                                 <span class="entry-title">Toxics Watch Alliance</span>
-                                <span class="entry-meta">Journal of Earth, Science, Economy & Justice tracking corporate accountability.</span>
+                                <span class="entry-meta">Journal of Earth, Science, Economy &amp; Justice tracking corporate accountability.</span>
                                 <div class="link-bar">
-                                    [<a href="toxicswatch-redesign.html">View Archive Journal</a>]
+                                    <a class="link-btn" href="toxicswatch-redesign.html">View Archive Journal &rarr;</a>
                                 </div>
                             </div>
                             <div class="entry-block">
                                 <span class="entry-title">Asbestos Free India</span>
                                 <span class="entry-meta">Campaign platform of the Ban Asbestos Network of India (BANI).</span>
                                 <div class="link-bar">
-                                    [<a href="Aesbestosfreeindia.html">View Campaign Network</a>]
+                                    <a class="link-btn" href="Aesbestosfreeindia.html">View Campaign Network &rarr;</a>
                                 </div>
                             </div>
                             <div class="entry-block">
                                 <span class="entry-title">Bihar Watch</span>
                                 <span class="entry-meta">Investigative archive specializing in regional jurisprudence, law, and justice.</span>
                                 <div class="link-bar">
-                                    [<a href="Biharwatch.html">View Investigative Index</a>]
+                                    <a class="link-btn" href="Biharwatch.html">View Investigative Index &rarr;</a>
                                 </div>
                             </div>
                         </div>
@@ -366,25 +510,28 @@
         function toggleBtn(button) {
             const content = button.nextElementSibling;
             const icon = button.querySelector(".plus-minus");
-            
-            if (content.style.maxHeight) {
+            const isOpen = Boolean(content.style.maxHeight);
+
+            if (isOpen) {
                 content.style.maxHeight = null;
                 icon.textContent = "+";
+                button.setAttribute("aria-expanded", "false");
             } else {
                 content.style.maxHeight = content.scrollHeight + "px";
                 icon.textContent = "−";
+                button.setAttribute("aria-expanded", "true");
             }
         }
 
         // 2. Email Sending Logic
         function sendMail() {
-            const name = document.getElementById('userName').value;
-            const mobile = document.getElementById('userMobile').value;
-            const email = document.getElementById('userEmail').value;
-            const matter = document.getElementById('userMatter').value;
+            const name = document.getElementById('userName').value.trim();
+            const mobile = document.getElementById('userMobile').value.trim();
+            const email = document.getElementById('userEmail').value.trim();
+            const matter = document.getElementById('userMatter').value.trim();
 
-            if(!name || !mobile || !email || !matter) {
-                alert("Please fill all fields.");
+            if (!name || !mobile || !email || !matter) {
+                alert("Please fill in all fields.");
                 return;
             }
 
